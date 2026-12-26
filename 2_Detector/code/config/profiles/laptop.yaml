@@ -1,0 +1,6 @@
+# Omar's laptop: i5-8265U, 12 GB RAM, no NVIDIA GPU. Development, tests, CPU smoke tests only.
+name: laptop
+camera: {backend: webcam, index: 0, width: 640, height: 480}
+audio: {backend: laptop}
+detector: {imgsz: 320, conf: 0.25, device: cpu}
+dataloader_workers: 2        # Windows spawn start method: keep low

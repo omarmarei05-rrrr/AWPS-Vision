@@ -1,0 +1,7 @@
+# A2 - input size test (D48): 15k class-aware subset (seed 0), 30 epochs, L4.
+run_id: A2_416
+model: yolo26n.pt
+data: ${PROCESSED_DIR:-datasets/processed}/data.yaml
+subset_images: 15000
+seed: 0
+train: {epochs: 30, imgsz: 416, batch: 64, optimizer: auto, workers: 8, amp: true}

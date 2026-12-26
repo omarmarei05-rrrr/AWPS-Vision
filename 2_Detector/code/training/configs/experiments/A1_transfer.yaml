@@ -1,0 +1,7 @@
+# Ablation A1 (transfer arm): same subset/epochs/imgsz as A1_scratch (imgsz 640, D49).
+run_id: A1_transfer
+model: yolo26n.pt
+data: ${PROCESSED_DIR:-datasets/processed}/data.yaml
+subset_images: 15000
+seed: 0
+train: {epochs: 40, imgsz: 640, batch: 64, optimizer: auto, workers: 8, amp: true}

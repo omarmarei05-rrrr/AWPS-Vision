@@ -1,0 +1,25 @@
+# Colab compute plan in HOURS (runtime-independent). CU = hours x the LIVE rate shown by Colab
+# (training/budget.py). Every GPU number is an ESTIMATE until measured: E0 replaces the training
+# hours, the 500-image teacher probe replaces the pseudo-label hours. Update `hours` and set
+# `measured: true` once a run has happened; experiments/compute_log.csv holds the actual CU.
+# Schedule (Omar, 2026-10-03): full plan by Oct 9 (buffer Oct 10) - docs/EXPERIMENTS.md.
+# Parallel sessions do NOT save CU (two runtimes = two meters); they only save wall-clock time.
+
+total_cu: 118.16        # available on 2026-10-03 (Colab, before section A)
+warn_cu: 105            # Omar: warn if the planned total goes above ~105 of 118
+reserve_cu: 13          # = total - warn: disconnects / reruns - never spent on new experiments
+
+steps:
+  - {id: build,         runtime: cpu, hours: 4.0, measured: false, day: Oct 3, what: "section A (High-RAM CPU 0.26 CU/h) + R2 review packs"}
+  - {id: review_pack_2, runtime: cpu, hours: 0.3, measured: false, day: Oct 4, what: "R4: pseudo-label review pack"}
+  - {id: teacher_probe, runtime: gpu, hours: 0.15, measured: false, day: Oct 4, what: "3 teachers on 500 train images - measures real L4 throughput"}
+  - {id: pseudo_label,  runtime: gpu, hours: 1.0, measured: false, day: Oct 4, what: "3 teachers x ~38k train images (assumed ~30-60 img/s per teacher)"}
+  - {id: E0,            runtime: gpu, hours: 0.15, measured: true, day: Oct 4, what: "E0 measured 2026-10-05: 416 + 640, 2 epochs each, 10k subset (0.10 h training + setup)"}
+  - {id: A2,            runtime: gpu, hours: 1.9, measured: false, day: Oct 4 night, what: "imgsz 416 / 512 / 640, 15k subset, 30 epochs x 3 (E0-based: 0.45 + 0.60 + 0.85 h)"}
+  - {id: baseline_A,    runtime: gpu, hours: 3.77, measured: false, day: Oct 5 S1, what: "full train set (50,646), 100 epochs, imgsz 416 (E0-based; 512 ~5.0 h) (protected)"}
+  - {id: A1,            runtime: gpu, hours: 1.2, measured: false, day: Oct 5 S2, what: "scratch vs transfer, 15k subset, 40 epochs x 2 (E0-based)"}
+  - {id: improve_1,     runtime: gpu, hours: 1.88, measured: false, day: Oct 6 S1, what: "targeted improvement run, assumed full set 50 ep (E0-based; cut first if over budget)"}
+  - {id: improve_2,     runtime: gpu, hours: 1.88, measured: false, day: Oct 6 S2, what: "targeted improvement run, assumed full set 50 ep (E0-based; cut first if over budget)"}
+  - {id: final,         runtime: gpu, hours: 5.65, measured: false, day: Oct 7 night, what: "best combined recipe, assumed 150 epochs full set at 416 (E0-based) (protected)"}
+  - {id: final_eval,    runtime: gpu, hours: 0.6, measured: false, day: Oct 8, what: "locked evaluation T1 / T2 / T2-egypt (protected)"}
+cut_order: [improve_2, A1, improve_1]   # never baseline_A, final or final_eval

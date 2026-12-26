@@ -1,0 +1,29 @@
+# v2_final (D65): detector v2, 47 classes (36 v2p + 11 new, D62), 50 epochs, imgsz 640, Colab L4.
+# NOT approved: needs "approve training" + "training_runs: v2_final approved" (Omar, D39/D41).
+# Data = v1 restore (C1, awps_labels_pseudo.zip) + v2 overlay parts joined and unzipped on top (cell C7);
+# data_v2.yaml uses image lists (locked tests stay out of train/val).
+# Model: v2_preview best.pt with the head widened 36 -> 47 (training/expand_head.py --data-yaml; rows
+# 0-35 copied; CPU smoke: identical detections on 3 val images). Same init for v2_check and v2_final.
+run_id: v2_final
+model: ${DRIVE_ROOT:-/content/drive/MyDrive/AWPS_OD}/runs/v2_init/init_47cls.pt
+data: ${PROCESSED_DIR:-datasets/processed}/data_v2.yaml
+seed: 0
+train:
+  epochs: 50
+  imgsz: 640
+  batch: 64
+  optimizer: auto
+  workers: 8
+  amp: true
+  patience: 50
+  close_mosaic: 5
+  mosaic: 1.0
+  mixup: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.5                     # as v1 / v2_preview
+  flipud: 0.0

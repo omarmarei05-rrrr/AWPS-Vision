@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-look="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWPS-Vision</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="welcome">
+  <div class="sign big"><div class="face">
+    <img src="icon.svg" alt="" width="64" height="64">
+    <h1>AWPS-Vision</h1>
+    <p>Sees objects and reads the text on them, in Arabic and English</p>
+  </div></div>
+  <p class="team">Omar Marei, Omar Saleh, Omar Khaled, Mohamed Tamer, Seif Tarek</p>
+  <p id="loading" role="status">Starting</p>
+</div>
+
+<div id="program" hidden>
+<header>
+  <div class="brand"><img src="icon.svg" alt="" width="38" height="38"><span>AWPS-Vision</span></div>
+  <nav aria-label="Screens">
+    <button data-tab="live">Live camera</button>
+    <button data-tab="photos">Photos</button>
+    <button data-tab="how">How it works</button>
+    <button data-tab="results">Results</button>
+  </nav>
+  <button id="voice" class="plain"></button>
+  <button id="look" class="plain"></button>
+</header>
+
+<main id="view" class="two">
+  <section class="left">
+    <div class="stage" id="stage"></div>
+    <div class="bar" id="photobar">
+      <div class="thumbs" id="thumbs"></div>
+      <button class="plain" id="remove">Remove photo</button>
+      <button class="plain" id="save">Save results</button>
+      <button class="main" id="add">Add photos</button>
+      <input type="file" id="files" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
+    </div>
+    <div class="bar" id="livebar">
+      <button class="main" id="camera"></button>
+      <button class="plain" id="readnow">Read text now</button>
+      <span class="soft" id="keyhint">or press Space</span>
+      <button class="plain" id="auto"></button>
+      <span class="gap"></span>
+      <label class="soft" for="cam">Camera</label>
+      <select id="cam"><option>0</option><option>1</option><option>2</option><option>3</option></select>
+    </div>
+  </section>
+  <aside>
+    <div id="plates"></div>
+    <div class="card">
+      <div class="row"><h2 id="sayhead">What it says</h2><button class="plain" id="say">Say it</button></div>
+      <div id="lines"></div>
+    </div>
+    <div class="card">
+      <h2>Objects found</h2>
+      <div id="objects"></div>
+      <p class="facts soft" id="facts"></p>
+    </div>
+  </aside>
+</main>
+
+<main id="how" class="two flip" hidden>
+  <ol id="steps"></ol>
+  <section class="left">
+    <div class="stage" id="howstage"></div>
+    <div class="card bar"><p id="howout"></p><button class="plain" id="back">Back</button><button class="main" id="next">Next step</button></div>
+  </section>
+</main>
+
+<main id="results" class="two" hidden>
+  <section class="card scroll">
+    <h1>Detector accuracy by class</h1>
+    <p class="soft">AP50 on the validation images. Blue classes reach the full target (AP50, recall and false alarms).</p>
+    <div id="bars"></div>
+    <button class="plain" id="allbars"></button>
+  </section>
+  <aside>
+    <div class="card"><h2>Object detector, YOLO26n v3</h2>
+      <dl><dt>mAP50</dt><dd>0.458</dd><dt>mAP50-95</dt><dd>0.324</dd><dt>Classes at full target</dt><dd>7 of 47</dd></dl></div>
+    <div class="card"><h2>Text reading, words correct</h2>
+      <dl><dt>Arabic</dt><dd>75 of 86</dd><dt>English</dt><dd>100 of 120</dd><dt>Refused as too blurry</dt><dd>4 of 22 photos</dd></dl>
+      <p class="soft">Small test on 25 December 2026: 18 photos were read. Word order is not counted.</p></div>
+  </aside>
+</main>
+
+<footer><span>Omar Marei</span><span>Omar Saleh</span><span>Omar Khaled</span><span>Mohamed Tamer</span><span>Seif Tarek</span></footer>
+</div>
+
+<div id="note" role="status" hidden></div>
+<div id="drop" hidden>Drop the photos to add them</div>
+<script src="app.js"></script>
+</body>
+</html>

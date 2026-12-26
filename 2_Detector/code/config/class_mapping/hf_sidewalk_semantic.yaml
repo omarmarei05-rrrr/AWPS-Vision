@@ -1,0 +1,27 @@
+# segments/sidewalk-semantic label name -> AWPS class. T2 domain-shift TEST ONLY.
+# Names follow the dataset's id2label.json; convert_hf_sidewalk.py REFUSES to run if any key
+# below is not in that file (the list could not be read before gated access was granted, so it
+# must be confirmed on first download). Semantic segmentation is dense: every pixel of these
+# classes is labelled, so the mapped classes are exhaustive (instances may merge - see converter).
+source: hf_sidewalk_semantic
+match: exact
+exhaustive_policy: fixed
+exhaustive_classes: [person, car, truck, bus, motorcycle, bicycle, pole, traffic_sign,
+                     traffic_light, crosswalk, stairs, door]
+never_exhaustive: []
+
+map:
+  human-person: person
+  vehicle-car: car
+  vehicle-truck: truck
+  vehicle-bus: bus
+  vehicle-motorcycle: motorcycle
+  vehicle-bicycle: bicycle
+  object-pole: pole
+  object-trafficsign: traffic_sign
+  object-trafficlight: traffic_light
+  flat-crosswalk: crosswalk
+  construction-stairs: stairs
+  construction-door: door
+# Not mapped: human-rider (overlaps person + vehicle), vehicle-tramtrain, vehicle-caravan,
+# flat-road/sidewalk, construction-building/wall/fence, nature-*, sky, void-*.

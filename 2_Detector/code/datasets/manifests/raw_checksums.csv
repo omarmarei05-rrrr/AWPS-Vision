@@ -1,0 +1,20 @@
+source,file,url,bytes,sha256,recorded_at
+coco2017,annotations_trainval2017.zip,http://images.cocodataset.org/annotations/annotations_trainval2017.zip,252907541,113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268,2026-09-28 23:54:34
+lvis_v1,lvis_v1_val.json.zip,https://dl.fbaipublicfiles.com/LVIS/lvis_v1_val.json.zip,64026968,5cae9a3c79aadb667550c2b5dcf7f4d86e059a41ec91ef690225b667e28e9ba5,2026-09-29 00:07:01
+rf_t2_aid_for_the_blind,aid-for-the-blind_v6_yolov8.zip,https://api.roboflow.com/kartezyencorp/aid-for-the-blind/6/yolov8,14131823,148300cd699cbb9050fc5c93f5b43c5c816c060b244022dd2735480429772f72,2026-09-29 06:06:56
+rf_t2_obstacles_for_blind,obstacles-for-blind_v5_yolov8.zip,https://api.roboflow.com/obstacles-for-blind-zjnnn/obstacles-for-blind/5/yolov8,36334519,4ac6278c273aa6f0f2610f62d69b2d72ce7dfcfa0499115ba40178318906296e,2026-09-29 06:07:13
+rf_street_vendor_geoai,street-vendor-detection_v2_yolov8.zip,https://api.roboflow.com/geoai-projects/street-vendor-detection/2/yolov8,2635555,9502414b0823e9bdeb8bcb1a329e359b575a61428bcd2d74fe4045b636576e33,2026-09-29 06:07:22
+rf_street_vendors,street-vendors_v2_yolov8.zip,https://api.roboflow.com/public-2mrlb/street-vendors/2/yolov8,34935426,2fac5bde83ac460c378e81e40626736a5099ec73cbd05ccad8bac60c088f180a,2026-09-29 06:07:35
+rf_cone_traffic,cone-traffic-tirxp_v1_yolov8.zip,https://api.roboflow.com/battery-detection/cone-traffic-tirxp/1/yolov8,30886600,7bc942f88a6e34807af5c4a9e723b3089c526e51afd80d5acc10e203e25cd0e5,2026-09-29 06:07:51
+rf_barrier_utem,barrier-qj7tx_v2_yolov8.zip,https://api.roboflow.com/utem/barrier-qj7tx/2/yolov8,16609466,d33d53a370786919cb5a72e898b35e7f5b1e4e2bb3d30f90d486f19272a10686,2026-09-29 06:08:05
+rf_crosswalk_evpav,crosswalk-evpav_v7_yolov8.zip,https://api.roboflow.com/john-gouej/crosswalk-evpav/7/yolov8,114625908,32b2db183077e0ff4ab65d3c23d373225a691d19ec1dd201463ebe1984957850,2026-09-29 06:08:45
+rf_stairs_lusiz,stairs-lusiz_v1_yolov8.zip,https://api.roboflow.com/stairs-n9kkx/stairs-lusiz/1/yolov8,265312910,34d52f3bd81f43fffa2749f78531e648f67a7912c33a5d6424b10def7b1d0680,2026-09-29 06:10:34
+rf_autorickshaw_9fpsm,auto-rickshaw-9fpsm_v4_yolov8.zip,https://api.roboflow.com/autorickshaw-detection/auto-rickshaw-9fpsm/4/yolov8,271680203,31c2ebaa3ffa94a82bffff1d5129b974ffd6d1e7d9a398da429c379606f5d437,2026-09-29 06:12:09
+rf_autorickshaw_4gzak,auto-rickshaw-4gzak_v1_yolov8.zip,https://api.roboflow.com/dataset-car-bqtoy/auto-rickshaw-4gzak/1/yolov8,809846684,3d390692cf23b87af90731f6057f035f0bf15ddcfc3d0f0e0b13d3cf4b00b665,2026-09-29 06:15:44
+rf_escalator_ih3jv,escalator-ih3jv_v497_yolov8.zip,https://api.roboflow.com/escalator-ceoz1/escalator-ih3jv/497/yolov8,402809778,0d461fade9bb2cd7d6967906f5c9f10fd3bce08312a20e7b04399a3b5b52b465,2026-09-29 06:18:36
+rf_t2_sod,sod-enect_v1_yolov8.zip,https://api.roboflow.com/lamao/sod-enect/1/yolov8,665409736,2fcaadcb8baf9fccc43c7c4abf733b1704998a740584a5bc2189cfe9ee884707,2026-09-29 06:22:18
+rf_t2_obstacle_detection,obstacle-detection-yeuzf_v11_yolov8.zip,https://api.roboflow.com/visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/11/yolov8,3061634270,e73c1b72fd3d3e99f602a5bd306d1ca557e1d91a066877ca8fec6a7261d3d7fb,2026-09-29 06:32:17
+rf_egp_currency,new-egyptian-currency_v1_yolov8.zip,https://api.roboflow.com/custom-yolov8-ihpb2/new-egyptian-currency/1/yolov8,335955049,731d5a3e04706d0906defe49efd4f7e9f67c58cc743df40b21869a5b88775c76,2026-10-11 06:18:55
+egyptian-banknote00-ykioa,egyptian-banknote00-ykioa_v2_yolov8.zip,https://api.roboflow.com/shahd-ecgvq/egyptian-banknote00-ykioa/2/yolov8,384853963,020e2dbd581d8fd23121dac92155362246061d17f895129b12513500020b6c95,2026-10-11 06:29:31
+moneyyyyyyy,moneyyyyyyy_v1_yolov8.zip,https://api.roboflow.com/shahd-ecgvq/moneyyyyyyy/1/yolov8,120140389,5192e5e359976b3a320885cc9aadf8470aff397ed5330f2d8840758ff0e8f71f,2026-10-11 06:30:31
+banknote-8nh4c-d8ctj,banknote-8nh4c-d8ctj_v1_yolov8.zip,https://api.roboflow.com/shahd-ecgvq/banknote-8nh4c-d8ctj/1/yolov8,104196985,4376704fe9f26344d33e88be70221e77188ebd5c5620012b62ce25b6906e9b04,2026-10-11 06:31:04

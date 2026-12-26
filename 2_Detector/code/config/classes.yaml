@@ -1,0 +1,57 @@
+# AWPS object-detection taxonomy. 34 classes (Phase 1 had 36; escalator and street_cart were
+# dropped and the ids renumbered on 2026-10-01, before any model was trained - DECISIONS D31/D32).
+#
+# IDs are contiguous 0..N-1 and are the YOLO class ids. Never reorder or renumber ids once a
+# model has been trained on them.
+#
+# tier: S = safety, A = navigation, B = environment, C = daily objects.
+
+version: 1
+language: en            # announcement language; English only for now (future: ar)
+
+excluded:               # documented, not trained (see docs/DECISIONS.md D12)
+  curb: needs segmentation/depth, a box is not a useful representation of a curb edge
+  road_debris: ill-defined category, no consistent public labels
+  tree_trunk: no reliable public box labels at useful volume
+  elevator: rare in public data, visually a door; revisit with custom data
+  suspicious_object: not a visual category
+  group_of_people: derived logic over person boxes, not a class
+  escalator: dropped from v1 (D31) - no usable real training source and no test data; future work
+  street_cart: dropped from v1 (D32) - no source with >= 500 audited street-cart instances
+  donkey_horse_cart: candidate for v2 only (Egypt, D35) - not in v1
+
+classes:
+  - {id: 0,  name: person,        tier: S, description: any person, all poses}
+  - {id: 1,  name: car,           tier: S, description: passenger car, taxi, SUV, van}
+  - {id: 2,  name: bus,           tier: S, description: bus, including microbus / minibus}
+  - {id: 3,  name: truck,         tier: S, description: truck, pickup, lorry}
+  - {id: 4,  name: motorcycle,    tier: S, description: motorcycle, scooter (motorised two-wheeler)}
+  - {id: 5,  name: bicycle,       tier: S, description: bicycle}
+  - {id: 6,  name: tuk_tuk,       tier: S, description: auto-rickshaw / tuk-tuk (motorised three-wheeler)}
+  - {id: 7,  name: dog,           tier: S, description: dog (ordinary class, public data only)}
+  - {id: 8,  name: stairs,        tier: S, description: staircase / steps, indoor or outdoor}
+  - {id: 9,  name: pole,          tier: S, description: vertical pole obstacle, merge: [street light, sign pole, bollard, post]}
+  - {id: 10, name: barrier,       tier: S, description: temporary/fixed obstruction, merge: [traffic cone, barricade, construction barrier]}
+  - {id: 11, name: hole,          tier: S, description: "ground hazard; v1 = POTHOLES ONLY (no open-manhole training data - known limitation, D24)", merge: [pothole, OPEN manhole only (future)]}
+  - {id: 12, name: door,          tier: A, description: door (building, room)}
+  - {id: 13, name: crosswalk,     tier: A, description: pedestrian crossing markings}
+  - {id: 14, name: traffic_light, tier: A, description: traffic light (vehicle or pedestrian)}
+  - {id: 15, name: traffic_sign,  tier: A, description: traffic sign, merge: [stop sign]}
+  - {id: 16, name: bench,         tier: B, description: bench}
+  - {id: 17, name: chair,         tier: B, description: chair}
+  - {id: 18, name: table,         tier: B, description: table, desk, dining table}
+  - {id: 19, name: sofa,          tier: B, description: sofa / couch}
+  - {id: 20, name: bed,           tier: B, description: bed}
+  - {id: 21, name: trash_bin,     tier: B, description: trash bin / waste container}
+  - {id: 22, name: fire_hydrant,  tier: B, description: fire hydrant}
+  - {id: 23, name: cat,           tier: B, description: cat}
+  - {id: 24, name: toilet,        tier: C, description: toilet}
+  - {id: 25, name: sink,          tier: C, description: sink}
+  - {id: 26, name: refrigerator,  tier: C, description: refrigerator}
+  - {id: 27, name: microwave,     tier: C, description: microwave oven}
+  - {id: 28, name: tv,            tier: C, description: television / monitor}
+  - {id: 29, name: bottle,        tier: C, description: bottle}
+  - {id: 30, name: cup,           tier: C, description: cup / mug}
+  - {id: 31, name: cell_phone,    tier: C, description: mobile phone}
+  - {id: 32, name: laptop,        tier: C, description: laptop}
+  - {id: 33, name: bag,           tier: C, description: carried bag, merge: [backpack, handbag, suitcase]}

@@ -1,0 +1,220 @@
+[
+ {
+  "photo": "ar_001.jpg",
+  "seconds": 50.5,
+  "said": [
+   "I can see a traffic sign with text بنك ناصر الاجتاعى on it"
+  ],
+  "true_text": "بنك ناصر الاجتماعى\n"
+ },
+ {
+  "photo": "ar_002.jpg",
+  "seconds": 1.5,
+  "said": [
+   "I can see text: كيف تبتلع المكنسة الكهربانية الأتربة؟ تصن المتلجات؟ NATIONAL 0 كيف تسير القطارات؟ GEOGRAPHIC KiDS موسوعةي كيف تحافظ الثلاجة على الصغيرة الطعام باردا؟ كيف تغير الحرباء لونها؟ كيف؟ يتذوق كيف تغير أوراق اللسان الأشجار ألوانها؟ الطعام؟ دار نهضة مصر",
+   "I can see a bicycle with text كيف يحافظ الأطفال على توازنهم؟ on it",
+   "I can see 2 people"
+  ],
+  "true_text": "NATIONAL GEOGRAPHIC KiDS\nموسوعتي الصغيرة\nكيف؟\nكيف تصنع المثلجات؟\nكيف تبتلع المكنسة الكهربائية الأتربة؟\nكيف يحافظ الأطفال على توازنهم؟\nكيف تسير القطارات؟\nكيف تحافظ الثلاجة على الطعام باردا؟\nكيف تغير الحرباء لونها؟\nكيف يتذوق اللسان الطعام؟\nكيف تغير أوراق الأشجار ألوانها؟\nدار نهضة مصر\n"
+ },
+ {
+  "photo": "ar_003.jpg",
+  "seconds": 0.6,
+  "said": [
+   "The image is too blurry to read."
+  ],
+  "true_text": "ورش كلية الهندسة\n"
+ },
+ {
+  "photo": "ar_004.jpg",
+  "seconds": 0.6,
+  "said": [
+   "I can see text: إنون بدون مواد مكونات حافظة صنا عية طبيعي"
+  ],
+  "true_text": "دانون\nبدون مواد حافظة\nمكونات صناعية\nطبيعي\n"
+ },
+ {
+  "photo": "ar_005.jpg",
+  "seconds": 0.7,
+  "said": [
+   "I can see a traffic sign with text احذر مطب صناعي on it",
+   "I can see another traffic sign",
+   "There is text I am not confident about."
+  ],
+  "true_text": "احذر\nمطب صناعى\nبيلاجيو\n"
+ },
+ {
+  "photo": "ar_006.jpg",
+  "seconds": 0.5,
+  "said": [
+   "I can see a traffic sign with text أمامك تحويلة على بعد ٢٠٠ متر on it"
+  ],
+  "true_text": "أمامك تحويلة\nعلى بعد\n٢٠٠ متر\n"
+ },
+ {
+  "photo": "ar_007.jpg",
+  "seconds": 2.2,
+  "said": [
+   "The image is too blurry to read."
+  ],
+  "true_text": "اكسسوارات نسائية\n"
+ },
+ {
+  "photo": "ar_008.jpg",
+  "seconds": 0.7,
+  "said": [
+   "I can see a bus with text الجهاز المركزي للمحاسبات ي٥ر ٩٧٣ on it"
+  ],
+  "true_text": "الجهاز المركزي للمحاسبات\n"
+ },
+ {
+  "photo": "ar_009.jpg",
+  "seconds": 0.6,
+  "said": [
+   "The image is too blurry to read."
+  ],
+  "true_text": "معاطف مريحة\nواسعة ذات\nخطوط مستقيمة\n"
+ },
+ {
+  "photo": "ar_010.jpg",
+  "seconds": 0.8,
+  "said": [
+   "I can see text: المصريين للأجهزة الكهربائية 6 سحوبات 9% 50 طول شهر مارس خصم يصل إلى بمناسبة عيد الأم الآن كفر الزيات فى"
+  ],
+  "true_text": "المصريين\nللأجهزة الكهربائية\n6 سحوبات\n50%\nخصم يصل إلى\nطول شهر مارس\nبمناسبة عيد الأم\nالآن فى\nكفر الزيات\n"
+ },
+ {
+  "photo": "book_cover.jpg",
+  "seconds": 7.5,
+  "said": [
+   "I can see text: Arab Academy for Science, Technology and Maritime Transport College of Engineering and Technology Computer Engineering Department B. Sc. Final Year Project GUIDELENS Presented By: Mariam Ashraf Ahmed Nada Khaled Ahmed Nouran Abdel-Hakim Mahmmoud Yasmin Khaled Ahmed Lamia Khaled Farida Abdel-Baky Supervised By: Assoc. Prof. Mohammed Fathy Emam July 2024"
+  ],
+  "true_text": null
+ },
+ {
+  "photo": "en_001.jpg",
+  "seconds": 0.4,
+  "said": [
+   "I can see text: KIANDRA"
+  ],
+  "true_text": "0533740\nKIANDRA\n"
+ },
+ {
+  "photo": "en_002.jpg",
+  "seconds": 0.4,
+  "said": [
+   "I can see a bottle with text ASPRESSO the from STAR RK on its label"
+  ],
+  "true_text": "ESPRESSO\nSUPERIOR COFFEE BEER\nfrom the\nDARK STAR BREWERY\n"
+ },
+ {
+  "photo": "en_003.jpg",
+  "seconds": 1.0,
+  "said": [
+   "I can see a book with text RedDot TDTDYODOEEEDEWT CIGARS RedDot CIGARS OOOOOODOOOOOOOO on it"
+  ],
+  "true_text": "Red Dot\nTRULY DIFFERENT\nCIGARS\nRed Dot CIGARS\nTRULY DIFFERENT\n"
+ },
+ {
+  "photo": "en_004.jpg",
+  "seconds": 0.4,
+  "said": [
+   "I can see text: ＡＬＬＵＲＥ HOMME CHANEL EAU DE TOILETTE"
+  ],
+  "true_text": "ALLURE\nHOMME\nCHANEL\nEAU DE TOILETTE\n"
+ },
+ {
+  "photo": "en_005.jpg",
+  "seconds": 0.6,
+  "said": [
+   "I can see text: .AT&T 12:20 AM Teisha MeCall 21:31 mute keypad speaker add call hold contacts End Call"
+  ],
+  "true_text": "AT&T 12:20 AM\nTeisha McCall\n21:31\nmute keypad speaker\nadd call hold contacts\nEnd Call\n"
+ },
+ {
+  "photo": "en_006.jpg",
+  "seconds": 0.5,
+  "said": [
+   "I can see text: do not erase"
+  ],
+  "true_text": "do\nnot\nerase\n"
+ },
+ {
+  "photo": "en_007.jpg",
+  "seconds": 0.5,
+  "said": [
+   "I can see a traffic sign with text Ben's CH Chili Boul B on it"
+  ],
+  "true_text": "Ben's\nChili Bowl\nCH\nB\n"
+ },
+ {
+  "photo": "en_008.jpg",
+  "seconds": 0.4,
+  "said": [
+   "The image is too blurry to read."
+  ],
+  "true_text": "Lulu B.\n"
+ },
+ {
+  "photo": "en_009.jpg",
+  "seconds": 0.4,
+  "said": [
+   "I can see text: adidas F.F.F."
+  ],
+  "true_text": "adida\nadidas\nF.F.F.\n"
+ },
+ {
+  "photo": "en_010.jpg",
+  "seconds": 0.9,
+  "said": [
+   "I can see a traffic sign with text End of bus lane on it",
+   "I can see a traffic sign with text CITY WW W OF HW WINCHESTER on it",
+   "I can see a traffic sign with text TWINNED WITH GIESSEN, GERMANY LAON, FRANCE on it",
+   "I can see a traffic sign with text This Sunday on it",
+   "I can see a traffic sign with text HAMPSHIRE FARMERS MARKET This Sunday on it",
+   "I can see 2 cars"
+  ],
+  "true_text": "8\n9\nEnd of\nbus lane\nCITY OF\nWINCHESTER\nTWINNED WITH\nGIESSEN, GERMANY\nLAON, FRANCE\nThis Sunday\nHAMPSHIRE\nFARMERS'\nMARKET\nThis Sunday\n"
+ },
+ {
+  "photo": "en_011.jpg",
+  "seconds": 0.5,
+  "said": [
+   "I can see a traffic sign with text STOP on it",
+   "I can see a traffic sign with text 4-WAY on it"
+  ],
+  "true_text": "STOP\n4-WAY\n"
+ },
+ {
+  "photo": "en_012.jpg",
+  "seconds": 1.0,
+  "said": [
+   "I can see text: A DICTIONARY of BULLSHIT A LEXICON OF CORPORATE- AND OFFICE-SPEAK DIANE LAW *Bullshit noun 1, impenetrable, meaningless or gobbledygook. interjection 3. (used esp. to gibberish. verb 2. to bamboozle, to speak lies deliver a value judgement)."
+  ],
+  "true_text": "A\nDICTIONARY\nof\nBULLSHIT*\nA\nLEXICON OF CORPORATE-\nAND OFFICE -SPEAK\nDIANE LAW\n*Bullshit noun 1. impenetrable, meaningless\ngibberish, verb 2. to bamboozle, to speak lies\nor gobbledygook. interjection 3. (used esp. to\ndeliver a value judgement).\n"
+ },
+ {
+  "photo": "nasheed_clean.png",
+  "seconds": 2.2,
+  "said": [
+   "I can see text: إهداء جروب اللغة العربية للمرحلة الابتدائية الأستاذ أحمد بدير عبد العاطي أسلمي يا مصر إنني الفدا ذي يدي إن مدت الدنيا يدا أبدا لن تستكيني أبدا إنني أرجو مع اليوم غدا ومعي قلبي وعزمي للجهاد ولقلبي أنت بعد الدين دين لك يا مصر السلامة وسلاما يا بلادي إن رمى الدهر سهامه أتقيها بفؤادي وأسلمي في كل حين"
+  ],
+  "true_text": null
+ },
+ {
+  "photo": "nasheed_clean_background.png",
+  "seconds": 2.2,
+  "said": [
+   "I can see text: إهداء جروب اللغة العربية للمرحلة الابتدائية الأستاذ أحمد بدير عبد العاطي أسلمي يا مصر إنني الفدا ذي يدي إن مدت الدنيا يدا أبدا لن تستكيني أبدا إني أرجو مع اليوم غدا ومعي قلبي وعزمي للجهاد ولقلبي أنت بعد الدين دين لك يا مصر السلامة وسلاما يا بلادي إن رمى الدهر سهامه أتقيها بفؤادي وأسلمي في كل حين"
+  ],
+  "true_text": null
+ },
+ {
+  "photo": "nasheed_eslamy_ya_masr.png",
+  "seconds": 0.4,
+  "said": [
+   "There is text I am not confident about."
+  ],
+  "true_text": null
+ }
+]

@@ -1,0 +1,15 @@
+# E0 (640 arm) - same as E0_timing but imgsz 640: measured, not scaled (D47).
+run_id: E0_timing_640
+model: yolo26n.pt                 # transfer learning from COCO-pretrained weights
+data: ${PROCESSED_DIR:-datasets/processed}/data.yaml
+subset_images: 10000              # class-aware, seeded subset of train
+seed: 0
+train:
+  epochs: 2
+  imgsz: 640
+  batch: 64
+  optimizer: auto                 # logged: MuSGD if > 10k iterations else AdamW
+  workers: 8
+  cache: false
+  amp: true
+  patience: 100

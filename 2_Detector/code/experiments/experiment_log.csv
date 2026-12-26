@@ -1,0 +1,9 @@
+run_id,date,exp_file,model,pretrained,imgsz,epochs,batch,optimizer_requested,optimizer_used,train_images,seconds_per_epoch,val_map50_95,val_map50,notes
+E0_timing,2026-10-05,training/configs/experiments/E0_timing.yaml,yolo26n.pt,True,416,2,64,auto,AdamW,10000,42.1,,,"epoch 2: train 23.0 s + val 19.1 s (5677 val imgs); GPU mem peak 6.39 GB of 23.66"
+E0_timing_640,2026-10-05,training/configs/experiments/E0_timing_640.yaml,yolo26n.pt,True,640,2,64,auto,AdamW,10000,76.5,,,"epoch 2: train 50.4 s + val 26.0 s; GPU mem peak 15.11 GB of 23.66"
+A2_416,2026-10-07,training/configs/experiments/A2_416.yaml,yolo26n.pt,True,416,30,64,auto,AdamW,15000,54.5,0.2988,0.4295,"D48; 0.478 h, 0.736 CU; 5677 val imgs"
+A2_512,2026-10-07,training/configs/experiments/A2_512.yaml,yolo26n.pt,True,512,30,64,auto,AdamW,15000,72.7,0.3152,0.4479,"D48; 0.620 h, 0.954 CU"
+A2_640,2026-10-07,training/configs/experiments/A2_640.yaml,yolo26n.pt,True,640,30,64,auto,AdamW,15000,104.0,0.3308,0.4697,"D48 winner (D49); 0.878 h, 1.352 CU"
+B_baselineA,2026-10-08,training/configs/experiments/B_baselineA.yaml,yolo26n.pt,True,640,100,64,auto,MuSGD,50646,327.5,0.3528,0.4950,"D50; resumed twice (power cut); training ~9.6 h, ~14.8 CU (last session measured 3.85 h, 5.93 CU)"
+A1_scratch,2026-10-09,training/configs/experiments/A1_scratch.yaml,yolo26n.yaml,False,640,40,64,auto,AdamW,15000,104.3,0.1315,0.2300,"D50; 1.181 h, 1.819 CU"
+A1_transfer,2026-10-09,training/configs/experiments/A1_transfer.yaml,yolo26n.pt,True,640,40,64,auto,AdamW,15000,102.7,0.3299,0.4673,"D50; 1.155 h, 1.779 CU; +19.8 mAP50-95 over scratch"

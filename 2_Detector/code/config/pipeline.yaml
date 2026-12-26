@@ -1,0 +1,176 @@
+# Dataset pipeline parameters. Every number here is a knob, not a result; results come from the
+# scripts and land in reports/. Change a value -> re-run from the affected step.
+
+seed: 0
+target_train_images: 48000        # useful diversity, not maximum size
+flag_min_instances: 1000          # report Tier S/A classes projected below this (train split)
+
+# Class viability rule (Omar, 2026-09-29): after the build, every Tier S/A class with fewer
+# than min_train_instances REAL (non-pseudo) train instances is reported by analyze.py with a
+# recommendation for Omar's decision. Nothing is dropped automatically. No silent weak classes.
+viability:
+  min_train_instances: 500
+  drop_below: 100                 # < this many real instances: recommend drop (or merge)
+  # possible merges for Omar to consider (target must be an existing class)
+  merge_candidates:
+    tuk_tuk: {into: car, why: "motorised road vehicle of similar size and speed in Cairo traffic"}
+    hole: {into: barrier, why: "both are ground-level hazards that block the path"}
+
+sources:
+  coco2017:
+    subsets: [train2017, val2017]
+    crowd_area_drop_fraction: 0.3   # drop image if iscrowd regions cover > 30% of it
+    person_only_keep_fraction: 0.2  # keep 20% of train images whose only AWPS class is person
+    select: {max_images: 22000, per_class_image_quota: 1500}   # train2017 only; val2017 kept whole
+  lvis_v1:
+    overlay_on: coco2017            # adds pole/barrier/trash_bin/traffic_sign boxes to COCO images
+  openimages_v7:
+    split: train
+    # max images downloaded per OI class (images can hold several classes)
+    per_class_max_images:
+      Stairs: 5000
+      Door: 5000
+      Street light: 3000
+      Waste container: 3000
+      Traffic sign: 3000
+      Fire hydrant: 1500
+      Bench: 1000
+    skip_depictions: true           # IsDepiction=1 boxes are drawings/toys
+    # IsGroupOf boxes are normally dropped (like COCO crowds). For Stairs a group-of box is the
+    # whole staircase - the object AWPS wants - and 2,938 of 5,981 Stairs boxes are group-of
+    # (reports/class_plan.md, streamed from the full train CSV on 2026-09-29).
+    keep_groupof_for: [Stairs]
+    select: {max_images: 16000, per_class_image_quota: 3000}
+  objects365_v2:
+    split: val                      # val json is 269 MB; train json is multi-GB (RAM)
+    patches: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]   # v2 val patches, ~0.55 GB each
+    select: {max_images: 9000, per_class_image_quota: 2500}
+  rdd2022:
+    # China_Drone excluded: top-down drone view is useless for a chest camera.
+    countries: [India, Japan, Czech, Norway, United_States, China_MotorBike]
+    select: {max_images: 3500, per_class_image_quota: 3500}
+  roboflow:
+    select: {max_images: 12000, per_class_image_quota: 3000}
+  vidvip:
+    role: T2_domain_shift         # optional T2-extra if approval arrives before final evaluation
+  hf_sidewalk_semantic:           # T2: semantic masks -> boxes (pipeline/convert_hf_sidewalk.py)
+    open_kernel: 3                # px, morphological opening before connected components
+    min_area_px: 100              # components smaller than this are ignored ...
+    min_area_frac: 0.0002         # ... or smaller than this fraction of the image
+
+# Per-source checkpoints on Drive (pipeline/stage.py). Only selected images are stored; the long
+# side is capped (labels are normalized, so they stay valid). Training uses imgsz 416-640, so
+# 1280 keeps 2x headroom. Lower it (notebook: AWPS_STAGE_MAX_SIDE) if Drive space is short.
+stage:
+  max_side: 1280
+  jpeg_quality: 90                # only for images that are actually resized
+  reencode_quality: null          # e.g. 85: also re-save JPEGs > 150 KB (notebook: AWPS_STAGE_REENCODE_QUALITY)
+
+harmonize:
+  same_class_merge_iou: 0.9       # merge duplicate boxes of the same AWPS class (OI Person+Man)
+  # Train candidates with no AWPS box (e.g. COCO images with only giraffes) were ~20% of the
+  # laptop sample. Keep some as hard negatives, cap the rest (val/test/T2 are never capped).
+  max_empty_fraction: 0.1
+
+validate:
+  min_image_side: 96              # images smaller than this are quarantined
+  min_box_side_px: 2              # boxes thinner than this (in pixels) are removed + counted
+  max_aspect_ratio: 50
+  phash_hash_size: 8              # 64-bit pHash
+  near_dup_hamming: 8             # calibrated 2026-09-29 (reports/validation_report.md): catches
+                                  # resize/JPEG/brightness copies; distinct photos seen down to d=12
+  low_quality:
+    min_laplacian_var: 15         # blur measure; below this image is tagged 'blur' (not removed)
+    dark_mean: 40                 # mean gray below this -> 'lowlight' tag
+
+pseudo_label:
+  conf: 0.5                       # default teacher confidence (per-teacher `conf` overrides it)
+  # Stricter per-AWPS-class floors, applied at merge. From the laptop audit grid (2026-09-29,
+  # reports/laptop_sample/audit/pseudo.jpg): YOLOE "hole" at 0.43 was plain road surface;
+  # "table" pseudo boxes covered whole food close-ups.
+  per_class_conf: {hole: 0.6, table: 0.6}
+  iou_suppress: 0.6               # don't add a pseudo box overlapping a real box of same class
+  cross_class_iou: 0.8            # D45: nor one covering a real box of ANOTHER class (truck on a car)
+  # D46: on these fixed-policy sources a class of the fixed exhaustive list is never B2-filled,
+  # even where a dropped iscrowd region made it non-exhaustive (pilot: person/car on COCO).
+  crowd_no_fill: [coco2017, objects365_v2]
+  # D45 (B1): teacher relabel of the 6 reject strata kept by D44. On a stratum image only the
+  # stratum class changes: a real box is KEPT if the stratum's teacher has a same-class box with
+  # IoU >= keep_iou at conf >= keep_conf, otherwise DROPPED; teacher boxes with conf >=
+  # add_conf[class] that match no kept real box are ADDED. Other classes are untouched (B2 fill).
+  relabel:
+    keep_iou: 0.3
+    keep_conf: 0.1
+    flag_drop_pct: 40             # report flags a stratum dropping more real boxes than this
+    add_conf: {dog: 0.5, sofa: 0.5, truck: 0.5, traffic_sign: 0.45}   # provisional
+    strata:
+      - {class: dog, source: objects365_v2, teacher: coco}
+      - {class: sofa, source: objects365_v2, teacher: coco}
+      - {class: truck, source: coco2017, teacher: o365}
+      - {class: traffic_sign, source: coco2017, teacher: o365}
+      # D46: no pole relabel (pilot: yoloe dropped 91-96% of real pole boxes, added ~none);
+      # pole/objects365_v2 and pole/openimages_v7 keep their original labels.
+  # A teacher never relabels a source whose labels it was trained on (it learned the same errors).
+  # yoloe: its pretraining includes Objects365 images, but O365 has no pole class; AWPS pole on
+  # O365 comes from our "street lights" mapping, so the rule is not broken for pole/objects365_v2.
+  teacher_sources: {coco: [coco2017], o365: [objects365_v2], yoloe: []}
+  # Thresholds are PROVISIONAL: calibrate on Colab by auditing sample grids per class.
+  # YOLOE (open vocabulary) scores lower: 0.5 gave 1 box on 50 COCO train images (2026-09-29).
+  teachers:
+    coco:  {weights: yolo26x.pt, imgsz: 640, conf: 0.5}
+    o365:  {weights: yolo26x-objv1-150.pt, imgsz: 640, conf: 0.5}
+    yoloe: {weights: yoloe-26x-seg.pt, imgsz: 640, conf: 0.3}
+  # teacher class name -> AWPS class. Only applied to classes the image's source does NOT label
+  # exhaustively, and only on train-split images.
+  coco_map: coco2017              # reuse config/class_mapping/coco2017.yaml
+  o365_map: objects365_v2
+  # D46: no YOLOE prompts (= no YOLOE fill) for pole, barrier, stairs after the pilot; other
+  # teachers that map these classes (o365 pole/barrier) still fill them.
+  yoloe_prompts:
+    door: [door]
+    crosswalk: [zebra crosswalk]
+    hole: [pothole, open manhole]
+    tuk_tuk: [auto rickshaw]
+
+split:
+  ratios: {train: 0.8, val: 0.1, test: 0.1}
+  coco_val2017_ratios: {val: 0.5, test: 0.5}
+
+# Scene slice used by evaluation (Omar 2026-10-01: no indoor T2 source -> report the indoor slice
+# of T1 test separately). No source has a scene label, so the scene is derived from the image's
+# GROUND-TRUTH classes: indoor = has an indoor class and no outdoor class; outdoor = the reverse;
+# otherwise unknown. Fixed rule, identical for every model - not tuned on the test set.
+scene:
+  indoor_classes: [bed, sofa, toilet, sink, refrigerator, microwave, tv, laptop, door, table]
+  outdoor_classes: [car, bus, truck, motorcycle, tuk_tuk, traffic_light, traffic_sign, crosswalk,
+                    hole, fire_hydrant, barrier]
+
+evaluation:
+  bootstrap: 1000                 # cluster bootstrap resamples (groups = manifest group_id)
+  min_images_to_conclude: 200     # smaller subsets are reported but flagged "do not conclude"
+  max_ci_width_to_conclude: 0.15  # mAP50 95% CI wider than this -> flagged as well
+  # Phase 1 v2 (D52): `clean` AP = per source, only (image, class) pairs where the class is
+  # exhaustive, macro-averaged over sources with >= clean_min_gt GT boxes of that class.
+  # D44 reject strata (class/source) keep noisy val GT: reported, but excluded from `clean`.
+  clean_min_gt: 50
+  biased_gt_strata: [dog/objects365_v2, pole/objects365_v2, pole/openimages_v7, sofa/objects365_v2,
+                     traffic_sign/coco2017, truck/coco2017]
+
+# Human dataset review (Omar 2026-10-01): nothing is pseudo-labelled or trained before the team
+# has reviewed these packs and Omar has approved the aggregated results (review gate).
+review:
+  reviewers: [reviewer_1, reviewer_2, reviewer_3]
+  overlap: 0.10                   # share of cards also given to a 2nd reviewer (agreement)
+  per_stratum: 40                 # images per (source x AWPS class), train+val
+  t2_images: 100                  # from test_T2, equal share per T2 sub-source (incl. egypt)
+  test_images: 100                # from test, equal share per source
+  pseudo_per_stratum: 40          # pseudo pack: boxes per (AWPS class x teacher)
+  pack_size: 150                  # cards per HTML page
+  max_side: 640
+  jpeg_quality: 60                # ~50 KB per card -> ~3,200 card-reviews fit in 200 MB
+  max_zip_mb: 200
+  seconds_per_card: 8             # time estimate only (look, press a key, sometimes a note)
+  # aggregation (evaluation/review_aggregate.py): error = wrong_class + bad_box + irrelevant
+  accept_max_error: 0.10          # <= 10% -> accept
+  reject_min_error: 0.25          # > 25% -> reject that source for that class; between: fix/note
+  min_cards_to_decide: 15         # fewer reviewed cards in a stratum -> no automatic action

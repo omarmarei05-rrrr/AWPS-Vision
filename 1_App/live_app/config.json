@@ -1,0 +1,13 @@
+{
+  "detector_weights": "../../2_Detector/model/best.pt",
+  "detector_thresholds": "../../2_Detector/model/thresholds_v3_final.json",
+  "ocr_python": [".venv_ocr/Scripts/python.exe", "~/venvs/awps-ocr/Scripts/python.exe"],
+  "camera": {"index": 0, "width": 1920, "height": 1080},
+  "ocr": {"live_max_side": 736, "photo_max_side": 1280, "photo_shrink_to": 1600, "sharpness_min": 60.0, "live_sharpness_min": 8.0, "conf_gate": 0.75, "conf_prefer": 0.9, "box_conf_min": 0.5,
+          "overlap_min": 0.7, "timeout_s": 120},
+  "object_conf_min": 0.25,
+  "text_box_conf": 0.23,
+  "speak_objects": true,
+  "repeat_after_s": 30,
+  "repeat_text_after_s": 90
+}

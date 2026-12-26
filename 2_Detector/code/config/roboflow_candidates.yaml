@@ -1,0 +1,48 @@
+# Roboflow Universe candidates to probe via the API (pipeline/fetch_roboflow.py --probe-candidates).
+# Probing only reads metadata. A candidate becomes a registry source only after: license read,
+# a clean (unaugmented) version chosen, and a visual audit of an export sample.
+# intent: train (fills a weak class) | T2 (pedestrian-view held-out test)
+
+candidates:
+  # --- weak training classes
+  - {slug: escalator-ceoz1/escalator-ih3jv, intent: train, for: [escalator, stairs, door]}
+  - {slug: barton-hill-blind-walking-stick/jien, intent: train, for: [escalator, stairs, door, crosswalk]}
+  - {slug: escalatorstairsdetection/escalator-stairs, intent: train, for: [escalator, stairs]}
+  - {slug: mallescalatorsystem/escalator-vsvly, intent: train, for: [escalator]}
+  - {slug: stairs-n9kkx/stairs-lusiz, intent: train, for: [stairs]}
+  - {slug: autorickshaw-detection/auto-rickshaw-9fpsm, intent: train, for: [tuk_tuk]}
+  - {slug: dataset-car-bqtoy/auto-rickshaw-4gzak, intent: train, for: [tuk_tuk]}
+  - {slug: vit-0mr4g/auto-rickshaw-oobkc, intent: train, for: [tuk_tuk]}
+  - {slug: dhruv-sharma-mqtwt/auto-rickshaw-scvzb, intent: train, for: [tuk_tuk]}
+  - {slug: john-gouej/crosswalk-evpav, intent: train, for: [crosswalk]}
+  - {slug: battery-detection/cone-traffic-tirxp, intent: train, for: [barrier]}
+  - {slug: utem/barrier-qj7tx, intent: train, for: [barrier]}
+  - {slug: safe-walk-bd/bollard-nkhwt, intent: train, for: [pole]}
+  - {slug: blindwalk/bollard-v16ec, intent: train, for: [pole]}
+  - {slug: qassim-university-rgdar/open-manhole-image-dataset1, intent: train, for: [hole]}
+  - {slug: geoai-projects/street-vendor-detection, intent: train, for: [street_cart]}
+  - {slug: public-2mrlb/street-vendors, intent: train, for: [street_cart]}
+  - {slug: mit-f83x1/street-vendors-india, intent: train, for: [street_cart]}
+  # --- T2 domain shift (pedestrian / blind-assist viewpoint) - held out entirely
+  - {slug: kartezyencorp/aid-for-the-blind, intent: T2, t2_group: crossing}
+  - {slug: obstacles-for-blind-zjnnn/obstacles-for-blind, intent: T2, t2_group: indoor}
+  - {slug: lamao/sod-enect, intent: T2, t2_group: street}
+  - {slug: visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf, intent: T2, t2_group: street}
+  - {slug: thesis-test-dataset/pedestrian-obstacle-detection, intent: T2, t2_group: street}
+  # Egypt search (2026-10-01): Universe searches "class:toktok" (Egyptian word), "class:microbus",
+  # "cairo", "egypt street", "egypt tuktuk". Metadata probe only - no download to the laptop.
+  - {slug: graduation-project-cvgcw/vechicle-annotation, intent: egypt, for: [bus, car, motorcycle, truck, tuk_tuk]}
+  - {slug: gradworkfinal/vechiles-vlfpb, intent: egypt, for: [bus, car, motorcycle, truck, tuk_tuk]}
+  - {slug: smart-road-3/smart-road-24, intent: egypt, for: [person, car, bus, tuk_tuk, traffic_light, traffic_sign, pole]}
+  - {slug: test-aa7ak/smart-roads-v4-g86fo, intent: egypt, for: [person, car, bus, tuk_tuk, traffic_light, traffic_sign, pole]}
+  - {slug: test-v1/smart-roads-v5, intent: egypt, for: [person, car, bus, tuk_tuk, traffic_light, traffic_sign, pole]}
+  - {slug: asas-v9zso/smart-roads-v3-x8jem, intent: egypt, for: [person, car, bus, tuk_tuk, traffic_light, traffic_sign, pole]}
+  - {slug: test2-dn3nz/roads-eivft, intent: egypt, for: [person, car, bus, tuk_tuk, traffic_light, traffic_sign, pole]}
+  - {slug: mina-7grfn/smart-roads-s5tyd, intent: egypt, for: [person, car, bus, tuk_tuk, traffic_light, traffic_sign, pole]}
+  - {slug: ahmed-haytham/cairo-car-v3, intent: egypt, for: [car, motorcycle, person]}
+  - {slug: lynkeus03/vehicle-detection-by9xs, intent: egypt, for: [bus, car, motorcycle, truck]}
+  - {slug: lynkeus/vehicle-detection-mgjdd, intent: egypt, for: [bus, car, motorcycle, truck]}
+  - {slug: gp-lukld/tuktuk-vluff, intent: egypt, for: [tuk_tuk]}
+  - {slug: meds-workspace-ss286/urbansense, intent: egypt, for: [tuk_tuk]}
+  - {slug: eman-nc8th/truck_clss, intent: egypt, for: [tuk_tuk, truck]}
+  - {slug: graduation-project-rtgrc/tuk-tuk-labelling, intent: egypt, for: [tuk_tuk]}

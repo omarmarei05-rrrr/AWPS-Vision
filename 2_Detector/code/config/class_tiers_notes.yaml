@@ -1,0 +1,56 @@
+# Per-class notes (Omar request 2026-10-14).
+# safety: hazard (tier S ids 0-11, F1 2-of-3 confirm, QUALITY_PLAN sec. 2) | navigation | none
+# cause: main limit if the class is below the gate. Keys:
+#   small      - objects small at 640 (imgsz 768 helps most)
+#   confusion  - mixes with a similar class (a bigger model, YOLO26s, helps most)
+#   label      - label conflict / unlabelled instances / ambiguous definition (model size helps little)
+#   data       - real training data exhausted or short (bigger model helps a little, data is the fix)
+# Evidence: reports/eval/class_table_v2_check.md, v2_check_analysis.json, label_style_v2_check.json,
+# docs/QUALITY_PLAN.md (D69). Notes are judgement; numbers in the doc are computed.
+person:        {safety: hazard, cause: label, why: "FA 3.9% on exhaustive images, partly unlabelled people"}
+car:           {safety: hazard, cause: label, why: "FA 2.9%, partly unlabelled cars; truck/car conflict in COCO"}
+bus:           {safety: hazard, cause: small, why: "O365 buses are small and distant (area share 0.01 vs COCO 0.08)"}
+truck:         {safety: hazard, cause: label, why: "COCO truck boxes the model calls car (52/274); F2 relabel planned"}
+motorcycle:    {safety: hazard, cause: small, why: "recall short at P 0.85; many small distant motorcycles"}
+bicycle:       {safety: hazard, cause: small, why: "thin, partly occluded frames; recall short at P 0.85"}
+tuk_tuk:       {safety: hazard, cause: data, why: "only our Egyptian sources (rf_autorickshaw, VIDVIP); no public data"}
+dog:           {safety: hazard, cause: confusion, why: "dog<->cat confusion, < 5k real boxes, dropped since v2_preview"}
+stairs:        {safety: hazard, cause: label, why: "ambiguous extent (one step vs a flight); recall short"}
+pole:          {safety: hazard, cause: label, why: "FA 13.6%: many unlabelled poles on 'exhaustive' images"}
+barrier:       {safety: hazard, cause: label, why: "two shapes (VIDVIP bollards vs tiny COCO cones)"}
+hole:          {safety: hazard, cause: data, why: "only rdd2022 / VIDVIP-style road damage; no other public data; ambiguous extent"}
+door:          {safety: navigation, cause: label, why: "open / closed / glass doors; extent ambiguous"}
+crosswalk:     {safety: navigation, cause: label, why: "FA 1.1%; data exhausted (our sources only)"}
+traffic_light: {safety: navigation, cause: small, why: "small at distance; recall short at P 0.85"}
+traffic_sign:  {safety: none, cause: small, why: "small at distance; many sign types (informational, not a hazard)"}
+bench:         {safety: none, cause: confusion, why: "confused with chair / sofa; occluded"}
+chair:         {safety: none, cause: confusion, why: "occlusion and chair/sofa/bench confusion in clutter"}
+table:         {safety: none, cause: label, why: "definition (desk / table / counter); R@P85 only 0.03"}
+sofa:          {safety: none, cause: confusion, why: "sofa / bed / chair confusion, < 5k real"}
+bed:           {safety: none, cause: data, why: "< 5k real boxes"}
+trash_bin:     {safety: none, cause: confusion, why: "many shapes; recall just short"}
+fire_hydrant:  {safety: none, cause: data, why: "already at target"}
+cat:           {safety: none, cause: confusion, why: "cat<->dog"}
+toilet:        {safety: none, cause: data, why: "already at target"}
+sink:          {safety: none, cause: confusion, why: "sink / counter / bowl in clutter"}
+refrigerator:  {safety: none, cause: data, why: "< 5k real; near target"}
+microwave:     {safety: none, cause: data, why: "< 5k real; near target"}
+tv:            {safety: none, cause: confusion, why: "tv / laptop / monitor"}
+bottle:        {safety: none, cause: small, why: "small, crowded on tables / shelves"}
+cup:           {safety: none, cause: small, why: "small, cup / bowl / vase confusion"}
+cell_phone:    {safety: none, cause: small, why: "small, often in hand; remote confusion"}
+laptop:        {safety: none, cause: confusion, why: "laptop / keyboard / tv"}
+bag:           {safety: none, cause: label, why: "definition (handbag / backpack / suitcase), often worn"}
+banknote:      {safety: none, cause: data, why: "Egyptian notes only (Roboflow); recall 0.599 just short"}
+text:          {safety: none, cause: small, why: "small text: recall 0.18 (< 8 px) - 0.44 (8-16 px)"}
+book:          {safety: none, cause: label, why: "books on shelves: one box per book vs per shelf; 9.6k real boxes already"}
+bowl:          {safety: none, cause: confusion, why: "bowl / cup / plate / vase"}
+plate:         {safety: none, cause: label, why: "61% teacher-made boxes; recall just short"}
+remote:        {safety: none, cause: small, why: "small; cell_phone confusion"}
+keyboard:      {safety: none, cause: confusion, why: "keyboard / laptop"}
+potted_plant:  {safety: none, cause: label, why: "40% teacher-made, plant vs pot extent; R@P85 0"}
+clock:         {safety: none, cause: small, why: "small wall clocks"}
+umbrella:      {safety: none, cause: label, why: "31% teacher-made; open / closed shapes"}
+lamp:          {safety: none, cause: label, why: "86% teacher-made boxes (YOLOE), definition varies"}
+vase:          {safety: none, cause: confusion, why: "vase / bottle / cup"}
+mouse:         {safety: none, cause: small, why: "small; recall just short"}

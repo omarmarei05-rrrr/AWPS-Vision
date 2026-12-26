@@ -1,0 +1,14 @@
+# ahmed-haytham/cairo-car-v3 v5 (598 frames of a Cairo driving video, originals 1280x720).
+# T2 domain-shift TEST ONLY (t2_group: egypt, DECISIONS D35). Class names from the export's
+# data.yaml as listed by the Roboflow API (car, motorbike, person).
+# Exhaustiveness is ASSUMED and is checked by the human review pack (missing-box rate).
+source: rf_t2_egypt_cairo
+match: casefold
+exhaustive_policy: fixed
+exhaustive_classes: [car, person, motorcycle]
+never_exhaustive: []
+
+map:
+  car: car
+  person: person
+  motorbike: motorcycle

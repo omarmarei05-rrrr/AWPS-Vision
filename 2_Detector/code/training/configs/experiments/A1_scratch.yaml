@@ -1,0 +1,7 @@
+# Ablation A1 (from-scratch arm): controlled ablation, NOT the main approach.
+run_id: A1_scratch
+model: yolo26n.yaml               # random init
+data: ${PROCESSED_DIR:-datasets/processed}/data.yaml
+subset_images: 15000
+seed: 0
+train: {epochs: 40, imgsz: 640, batch: 64, optimizer: auto, workers: 8, amp: true, pretrained: false}

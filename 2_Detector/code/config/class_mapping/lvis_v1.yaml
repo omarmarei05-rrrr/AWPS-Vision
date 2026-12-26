@@ -1,0 +1,23 @@
+# LVIS v1 (extra annotations on COCO 2017 images) -> AWPS class.
+# LVIS is used as an OVERLAY: its boxes are added to the COCO images of the same COCO id; only
+# the non-COCO AWPS classes are taken from it (COCO categories already cover the rest).
+# LVIS is federated: a category is exhaustive in an image only if it is annotated there (or
+# listed in neg_category_ids) and NOT listed in not_exhaustive_category_ids. convert_lvis.py
+# resolves this per image and writes exhaustive_source_labels, so policy here is "per_image".
+source: lvis_v1
+match: exact
+exhaustive_policy: per_image
+never_exhaustive: []
+
+map:
+  pole: pole               # def: "a long (usually round) rod"; synonyms pole, post
+  lamppost: pole           # def: "a metal post supporting an outdoor lamp"
+  telephone_pole: pole
+  cone: barrier            # def: "a cone-shaped object used to direct traffic"
+  trash_can: trash_bin
+  dumpster: trash_bin
+  street_sign: traffic_sign   # def: "a sign visible from the street" - AUDIT samples
+  stop_sign: traffic_sign
+# NOT mapped: streetlight (def: "a lamp supported on a lamppost" -> box is the lamp head, not
+# the pole), manhole (mostly closed covers; AWPS hole = OPEN manholes only).
+# Definitions quoted from LVIS v1 categories (checked 2026-09-28).

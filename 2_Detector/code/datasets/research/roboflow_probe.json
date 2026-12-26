@@ -1,0 +1,5259 @@
+{
+ "escalator-ceoz1/escalator-ih3jv": {
+  "intent": "train",
+  "for": [
+   "escalator",
+   "stairs",
+   "door"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 9560,
+  "classes_api_unreliable": {
+   "door": 0,
+   "person": 0,
+   "object": -2,
+   "escalator": 10,
+   "stairs": 11
+  },
+  "versions": [
+   {
+    "id": "escalator-ceoz1/escalator-ih3jv/497",
+    "images": 9560,
+    "splits": {
+     "valid": 1916,
+     "test": 957,
+     "train": 6687
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "escalator-ceoz1/escalator-ih3jv/496",
+    "images": 9560,
+    "splits": {
+     "valid": 1916,
+     "test": 957,
+     "train": 6687
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "voc",
+     "yolov5pytorch",
+     "yolov8-obb"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "escalator-ceoz1/escalator-ih3jv/497",
+   "escalator-ceoz1/escalator-ih3jv/496"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "barton-hill-blind-walking-stick/jien": {
+  "intent": "train",
+  "for": [
+   "escalator",
+   "stairs",
+   "door",
+   "crosswalk"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 9562,
+  "classes_api_unreliable": {
+   "crosswalk": 2310,
+   "motorcycle": 1537,
+   "car": 451,
+   "person": 3720,
+   "door": 360,
+   "stair": 2451,
+   "handrail": 613,
+   "book": 907,
+   "bus": 294,
+   "escalator": 1124
+  },
+  "versions": [
+   {
+    "id": "barton-hill-blind-walking-stick/jien/2",
+    "images": 19079,
+    "splits": {
+     "valid": 1702,
+     "test": 579,
+     "train": 16798
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "height": 640,
+      "width": 640
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolo26",
+     "yolov11",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "escalatorstairsdetection/escalator-stairs": {
+  "intent": "train",
+  "for": [
+   "escalator",
+   "stairs"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "Private",
+  "type": "object-detection",
+  "images": 8685,
+  "classes_api_unreliable": {
+   "Escalator": 7219,
+   "downstair": 1975,
+   "upstair": 2626
+  },
+  "versions": [
+   {
+    "id": "escalatorstairsdetection/escalator-stairs/3",
+    "images": 8685,
+    "splits": {
+     "valid": 1245,
+     "test": 1019,
+     "train": 6421
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "contrast": {
+      "type": "Adaptive Equalization"
+     },
+     "grayscale": true
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rgrayscale": {
+      "percent": 15
+     }
+    },
+    "clean": false,
+    "stretch": false,
+    "exports": [
+     "coco",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov12",
+     "yolov5pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   },
+   {
+    "id": "escalatorstairsdetection/escalator-stairs/2",
+    "images": 34740,
+    "splits": {
+     "valid": 4980,
+     "test": 4076,
+     "train": 25684
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "contrast": {
+      "type": "Adaptive Equalization"
+     },
+     "tile": {
+      "columns": "2",
+      "rows": "2"
+     },
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     },
+     "grayscale": true
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rgrayscale": {
+      "percent": 15
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "escalatorstairsdetection/escalator-stairs/1",
+    "images": 10444,
+    "splits": {
+     "valid": 1245,
+     "test": 1019,
+     "train": 8180
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rgrayscale": {
+      "percent": 15
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8",
+     "yolov9"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "mallescalatorsystem/escalator-vsvly": {
+  "intent": "train",
+  "for": [
+   "escalator"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "MIT",
+  "type": "object-detection",
+  "images": 628,
+  "classes_api_unreliable": {
+   "escalator": 1058
+  },
+  "versions": [
+   {
+    "id": "mallescalatorsystem/escalator-vsvly/1",
+    "images": 1473,
+    "splits": {
+     "test": 63,
+     "valid": 125,
+     "train": 1285
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rgrayscale": {
+      "percent": 15
+     },
+     "blur": {
+      "pixels": 2.5
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "mt-yolov6",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov12",
+     "yolov5pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "stairs-n9kkx/stairs-lusiz": {
+  "intent": "train",
+  "for": [
+   "stairs"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 4089,
+  "classes_api_unreliable": {
+   "object": 401,
+   "stairs": 5272
+  },
+  "versions": [
+   {
+    "id": "stairs-n9kkx/stairs-lusiz/1",
+    "images": 4089,
+    "splits": {
+     "test": 177,
+     "valid": 314,
+     "train": 3598
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "coco-mmdetection",
+     "tensorflow",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov12",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "stairs-n9kkx/stairs-lusiz/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "autorickshaw-detection/auto-rickshaw-9fpsm": {
+  "intent": "train",
+  "for": [
+   "tuk_tuk"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 4514,
+  "classes_api_unreliable": {
+   "Auto Rickshaw": 1017
+  },
+  "versions": [
+   {
+    "id": "autorickshaw-detection/auto-rickshaw-9fpsm/4",
+    "images": 4514,
+    "splits": {
+     "valid": 617,
+     "test": 197,
+     "train": 3700
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "coco-mmdetection",
+     "darknet",
+     "tensorflow",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov12",
+     "yolov4scaled",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   },
+   {
+    "id": "autorickshaw-detection/auto-rickshaw-9fpsm/3",
+    "images": 11914,
+    "splits": {
+     "valid": 617,
+     "test": 197,
+     "train": 11100
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {
+     "saturation": {
+      "percent": 32
+     },
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 15
+     },
+     "exposure": {
+      "percent": 8
+     },
+     "shear": {
+      "horizontal": 13,
+      "vertical": 13
+     },
+     "noise": {
+      "percent": 0.22
+     },
+     "hue": {
+      "degrees": 20
+     },
+     "blur": {
+      "pixels": 1.8
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "createml",
+     "yolo26",
+     "yolov5pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "autorickshaw-detection/auto-rickshaw-9fpsm/4"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "dataset-car-bqtoy/auto-rickshaw-4gzak": {
+  "intent": "train",
+  "for": [
+   "tuk_tuk"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 5035,
+  "classes_api_unreliable": {
+   "0": 1710,
+   "1": 2,
+   "3": 1,
+   "4": 909,
+   "Auto Rickshaw": 1347,
+   "auto": 1215,
+   "auto-rickshaw": 1144,
+   "lorry": 1,
+   "motorcycle": 1,
+   "Rickshaw": 477,
+   "tempo": 5,
+   "e-rickshaw": 17,
+   "transport-rickshaw": 1,
+   "rickshaw": 161,
+   "tuk-tuk": 51,
+   "cargo-transport-rickshaw": 6,
+   "Auto": 350,
+   "three-wheelers": 207,
+   "plate": 181,
+   "Number Plate": 13
+  },
+  "versions": [
+   {
+    "id": "dataset-car-bqtoy/auto-rickshaw-4gzak/1",
+    "images": 5035,
+    "splits": {
+     "valid": 614,
+     "test": 283,
+     "train": 4138
+    },
+    "preprocessing": {},
+    "augmentation": {},
+    "clean": true,
+    "stretch": false,
+    "exports": [
+     "yolov11",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "dataset-car-bqtoy/auto-rickshaw-4gzak/1"
+  ],
+  "clean_unstretched_versions": [
+   "dataset-car-bqtoy/auto-rickshaw-4gzak/1"
+  ]
+ },
+ "vit-0mr4g/auto-rickshaw-oobkc": {
+  "intent": "train",
+  "for": [
+   "tuk_tuk"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 1941,
+  "classes_api_unreliable": {
+   "0": 2861,
+   "rickshaw": 66
+  },
+  "versions": [
+   {
+    "id": "vit-0mr4g/auto-rickshaw-oobkc/9",
+    "images": 4705,
+    "splits": {
+     "valid": 337,
+     "test": 222,
+     "train": 4146
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "0": {
+        "override": "Auto"
+       },
+       "rickshaw": {
+        "override": "Auto"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 9
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 13,
+      "darken": true
+     },
+     "ninety": {
+      "clockwise": true,
+      "upside-down": false,
+      "counter-clockwise": true
+     },
+     "noise": {
+      "percent": 1
+     },
+     "rgrayscale": {
+      "percent": 16
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "darknet",
+     "multiclass",
+     "tensorflow",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov12",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb"
+    ]
+   },
+   {
+    "id": "vit-0mr4g/auto-rickshaw-oobkc/8",
+    "images": 2602,
+    "splits": {
+     "valid": 161,
+     "test": 134,
+     "train": 2307
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "0": {
+        "override": "Auto"
+       },
+       "rickshaw": {
+        "override": "Auto"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 16
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     },
+     "ninety": {
+      "clockwise": true,
+      "upside-down": false,
+      "counter-clockwise": true
+     },
+     "noise": {
+      "percent": 5
+     },
+     "rgrayscale": {
+      "percent": 25
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "vit-0mr4g/auto-rickshaw-oobkc/7",
+    "images": 2654,
+    "splits": {
+     "valid": 165,
+     "test": 104,
+     "train": 2385
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     },
+     "filter-null": {
+      "percent": 17
+     },
+     "remap": {
+      "labels": {
+       "0": {
+        "override": "Auto"
+       },
+       "rickshaw": {
+        "override": "Auto"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 16
+     },
+     "ninety": {
+      "clockwise": true,
+      "counter-clockwise": true,
+      "upside-down": false
+     },
+     "noise": {
+      "percent": 5
+     },
+     "rgrayscale": {
+      "percent": 27
+     },
+     "blur": {
+      "pixels": 1.25
+     },
+     "cutout": {
+      "count": 5,
+      "percent": 20
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolo26",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "vit-0mr4g/auto-rickshaw-oobkc/5",
+    "images": 2590,
+    "splits": {
+     "valid": 213,
+     "test": 88,
+     "train": 2289
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "0": {
+        "override": "Auto"
+       },
+       "rickshaw": {
+        "override": "Auto"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "rotate": {
+      "degrees": 16
+     },
+     "image": {
+      "versions": 3
+     },
+     "ninety": {
+      "clockwise": true,
+      "upside-down": false,
+      "counter-clockwise": true
+     },
+     "noise": {
+      "percent": 5
+     },
+     "rgrayscale": {
+      "percent": 27
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "voc",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "vit-0mr4g/auto-rickshaw-oobkc/4",
+    "images": 2070,
+    "splits": {
+     "valid": 173,
+     "test": 88,
+     "train": 1809
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     },
+     "static-crop": {
+      "y_min": 26,
+      "x_max": 100,
+      "y_max": 100,
+      "x_min": 8
+     }
+    },
+    "augmentation": {
+     "rotate": {
+      "degrees": 2
+     },
+     "image": {
+      "versions": 3
+     },
+     "ninety": {
+      "clockwise": true,
+      "counter-clockwise": true,
+      "upside-down": false
+     },
+     "noise": {
+      "percent": 5
+     },
+     "rgrayscale": {
+      "percent": 11
+     },
+     "cutout": {
+      "count": 8,
+      "percent": 19
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     },
+     "crop": {
+      "min": 10,
+      "percent": 28
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "vit-0mr4g/auto-rickshaw-oobkc/3",
+    "images": 2070,
+    "splits": {
+     "valid": 173,
+     "test": 88,
+     "train": 1809
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     },
+     "static-crop": {
+      "y_min": 26,
+      "x_max": 100,
+      "y_max": 100,
+      "x_min": 8
+     }
+    },
+    "augmentation": {
+     "rotate": {
+      "degrees": 2
+     },
+     "image": {
+      "versions": 3
+     },
+     "ninety": {
+      "clockwise": true,
+      "upside-down": false,
+      "counter-clockwise": true
+     },
+     "noise": {
+      "percent": 5
+     },
+     "mosaic": true,
+     "rgrayscale": {
+      "percent": 11
+     },
+     "cutout": {
+      "count": 8,
+      "percent": 19
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     },
+     "crop": {
+      "min": 10,
+      "percent": 28
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "vit-0mr4g/auto-rickshaw-oobkc/2",
+    "images": 2070,
+    "splits": {
+     "valid": 173,
+     "test": 88,
+     "train": 1809
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "0": {
+        "override": "Auto"
+       }
+      }
+     },
+     "static-crop": {
+      "y_min": 25,
+      "x_max": 90,
+      "y_max": 79,
+      "x_min": 31
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 13
+     },
+     "ninety": {
+      "clockwise": true,
+      "upside-down": true,
+      "counter-clockwise": true
+     },
+     "noise": {
+      "percent": 8
+     },
+     "mosaic": true,
+     "blur": {
+      "pixels": 1
+     },
+     "rgrayscale": {
+      "percent": 30
+     },
+     "cutout": {
+      "count": 5,
+      "percent": 18
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     },
+     "crop": {
+      "min": 0,
+      "percent": 12
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "vit-0mr4g/auto-rickshaw-oobkc/1",
+    "images": 2070,
+    "splits": {
+     "valid": 173,
+     "test": 88,
+     "train": 1809
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "blur": {
+      "pixels": 1
+     },
+     "cutout": {
+      "count": 5,
+      "percent": 18
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "tfrecord",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "dhruv-sharma-mqtwt/auto-rickshaw-scvzb": {
+  "intent": "train",
+  "for": [
+   "tuk_tuk"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 1844,
+  "classes_api_unreliable": {
+   "Bus": 0,
+   "LCV": 0,
+   "Toto": 0,
+   "Car": 0,
+   "Auto-Rickshaw": 0,
+   "Bike": 0,
+   "autorickshaw": 5544,
+   "car": 3589,
+   "truck": 529,
+   "other_vehicle": 1245,
+   "bicycle": 1067,
+   "motorcycle": 6443,
+   "bus": 396
+  },
+  "versions": [
+   {
+    "id": "dhruv-sharma-mqtwt/auto-rickshaw-scvzb/3",
+    "images": 1844,
+    "splits": {
+     "valid": 285,
+     "test": 95,
+     "train": 1464
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "1024",
+      "height": "1024"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov11"
+    ]
+   },
+   {
+    "id": "dhruv-sharma-mqtwt/auto-rickshaw-scvzb/2",
+    "images": 1844,
+    "splits": {
+     "valid": 285,
+     "test": 95,
+     "train": 1464
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 512,
+      "height": 512
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov11"
+    ]
+   },
+   {
+    "id": "dhruv-sharma-mqtwt/auto-rickshaw-scvzb/1",
+    "images": 576,
+    "splits": {
+     "valid": 119,
+     "test": 7,
+     "train": 450
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 512,
+      "height": 512
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov12"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "dhruv-sharma-mqtwt/auto-rickshaw-scvzb/3",
+   "dhruv-sharma-mqtwt/auto-rickshaw-scvzb/2",
+   "dhruv-sharma-mqtwt/auto-rickshaw-scvzb/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "john-gouej/crosswalk-evpav": {
+  "intent": "train",
+  "for": [
+   "crosswalk"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 3682,
+  "classes_api_unreliable": {
+   "crosswalk": 4767,
+   "\\": 1
+  },
+  "versions": [
+   {
+    "id": "john-gouej/crosswalk-evpav/7",
+    "images": 3682,
+    "splits": {
+     "valid": 750,
+     "test": 398,
+     "train": 2534
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": "640",
+      "format": "Stretch to",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov4scaled",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "john-gouej/crosswalk-evpav/6",
+    "images": 3745,
+    "splits": {
+     "valid": 765,
+     "test": 398,
+     "train": 2582
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": "640",
+      "format": "Stretch to",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "voc"
+    ]
+   },
+   {
+    "id": "john-gouej/crosswalk-evpav/5",
+    "images": 4000,
+    "splits": {
+     "valid": 800,
+     "test": 400,
+     "train": 2800
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "voc",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "john-gouej/crosswalk-evpav/4",
+    "images": 9600,
+    "splits": {
+     "valid": 800,
+     "test": 400,
+     "train": 8400
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 27
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 24,
+      "darken": true
+     },
+     "blur": {
+      "pixels": 1
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "voc"
+    ]
+   },
+   {
+    "id": "john-gouej/crosswalk-evpav/3",
+    "images": 5270,
+    "splits": {
+     "valid": 439,
+     "test": 221,
+     "train": 4610
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": "640",
+      "format": "Stretch to",
+      "height": "640"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 27
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 24,
+      "darken": true
+     },
+     "blur": {
+      "pixels": 1
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "voc"
+    ]
+   },
+   {
+    "id": "john-gouej/crosswalk-evpav/2",
+    "images": 471,
+    "splits": {
+     "valid": 39,
+     "test": 21,
+     "train": 411
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": "320",
+      "format": "Stretch to",
+      "height": "320"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 27
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 24,
+      "darken": true
+     },
+     "blur": {
+      "pixels": 1
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "voc"
+    ]
+   },
+   {
+    "id": "john-gouej/crosswalk-evpav/1",
+    "images": 197,
+    "splits": {
+     "valid": 39,
+     "test": 21,
+     "train": 137
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "tensorflow",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "john-gouej/crosswalk-evpav/7",
+   "john-gouej/crosswalk-evpav/6",
+   "john-gouej/crosswalk-evpav/5",
+   "john-gouej/crosswalk-evpav/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "battery-detection/cone-traffic-tirxp": {
+  "intent": "train",
+  "for": [
+   "barrier"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "instance-segmentation",
+  "images": 591,
+  "classes_api_unreliable": {
+   "d": 0,
+   "red_light": 117,
+   "green_light": 104,
+   "yellow_light": 114,
+   "cone": 791
+  },
+  "versions": [
+   {
+    "id": "battery-detection/cone-traffic-tirxp/1",
+    "images": 591,
+    "splits": {
+     "valid": 100,
+     "test": 100,
+     "train": 391
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "height": 640,
+      "width": 640
+     },
+     "remap": {
+      "labels": {
+       "d": {
+        "omit": true
+       }
+      }
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolo26",
+     "yolov11",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "battery-detection/cone-traffic-tirxp/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "utem/barrier-qj7tx": {
+  "intent": "train",
+  "for": [
+   "barrier"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 754,
+  "classes_api_unreliable": {
+   "0": 1340,
+   "Barrier": 126
+  },
+  "versions": [
+   {
+    "id": "utem/barrier-qj7tx/2",
+    "images": 754,
+    "splits": {
+     "valid": 72,
+     "test": 58,
+     "train": 624
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 416,
+      "height": 416
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "coco-mmdetection",
+     "mt-yolov6",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov12",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   },
+   {
+    "id": "utem/barrier-qj7tx/1",
+    "images": 754,
+    "splits": {
+     "train": 754
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 416,
+      "height": 416
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov11",
+     "yolov12",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "utem/barrier-qj7tx/2",
+   "utem/barrier-qj7tx/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "safe-walk-bd/bollard-nkhwt": {
+  "intent": "train",
+  "for": [
+   "pole"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 100,
+  "classes_api_unreliable": {
+   "Garbage": 0,
+   "Bench": 0,
+   "Stuck-water": 0,
+   "Obstacle": 0,
+   "Wall": 0,
+   "Pothole": 0,
+   "Upstairs": 0,
+   "Construction-barrier": 0,
+   "Light-pole": 0,
+   "Vehicle": 0,
+   "Rickshaw": 0,
+   "Broken-road": 0,
+   "Tree": 0,
+   "Downstairs": 0,
+   "Muddy road": 0,
+   "Fence": 0,
+   "Sidewalk": 0,
+   "Dog": 0,
+   "Garbage-bin": 0,
+   "Motorcycle": 0,
+   "Curb": 0,
+   "Crosswalk": 0,
+   "Traffic-cone": 0,
+   "Bollard": 341,
+   "Fallen-tree": 0,
+   "Traffice-sign": 0,
+   "Car": 0,
+   "Animal": 0,
+   "Railroad-crossing": 0,
+   "Cat": 0,
+   "Traffic-light": 0,
+   "Person": 0,
+   "Pole": 0,
+   "Potted-plant": 0
+  },
+  "versions": [
+   {
+    "id": "safe-walk-bd/bollard-nkhwt/1",
+    "images": 240,
+    "splits": {
+     "valid": 20,
+     "test": 10,
+     "train": 210
+    },
+    "preprocessing": {
+     "auto-orient": true
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 15
+     },
+     "shear": {
+      "horizontal": 10,
+      "vertical": 10
+     },
+     "blur": {
+      "pixels": 4
+     }
+    },
+    "clean": false,
+    "stretch": false,
+    "exports": [
+     "coco",
+     "yolov11",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "blindwalk/bollard-v16ec": {
+  "intent": "train",
+  "for": [
+   "pole"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 67,
+  "classes_api_unreliable": {
+   "bollard": 176
+  },
+  "versions": [
+   {
+    "id": "blindwalk/bollard-v16ec/1",
+    "images": 67,
+    "splits": {
+     "valid": 13,
+     "test": 7,
+     "train": 47
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "height": 640,
+      "width": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "blindwalk/bollard-v16ec/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "qassim-university-rgdar/open-manhole-image-dataset1": {
+  "intent": "train",
+  "for": [
+   "hole"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 1962,
+  "classes_api_unreliable": {
+   "Pothole": 321,
+   "Open Manhole": 2239,
+   "Manhole": 723
+  },
+  "versions": [
+   {
+    "id": "qassim-university-rgdar/open-manhole-image-dataset1/2",
+    "images": 1962,
+    "splits": {
+     "valid": 14,
+     "test": 10,
+     "train": 1938
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "multiclass",
+     "openai",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "qassim-university-rgdar/open-manhole-image-dataset1/1",
+    "images": 1838,
+    "splits": {
+     "test": 10,
+     "train": 1828
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolo26",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "qassim-university-rgdar/open-manhole-image-dataset1/2",
+   "qassim-university-rgdar/open-manhole-image-dataset1/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "geoai-projects/street-vendor-detection": {
+  "intent": "train",
+  "for": [
+   "street_cart"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 217,
+  "classes_api_unreliable": {
+   "test": 2,
+   "UnFixed": 29,
+   "unknown house": 3,
+   "KMB Service staion": 1,
+   "restaurant-with-outdoor-seating": 3,
+   "No idea": 6,
+   "waste": 14,
+   "street-vendor": 7,
+   "Motorcycle": 85,
+   "e-bike/bike": 122,
+   "Unused items": 60,
+   "Fixed": 80,
+   "Cart": 23
+  },
+  "versions": [
+   {
+    "id": "geoai-projects/street-vendor-detection/2",
+    "images": 53,
+    "splits": {
+     "valid": 3,
+     "test": 7,
+     "train": 43
+    },
+    "preprocessing": {},
+    "augmentation": {},
+    "clean": true,
+    "stretch": false,
+    "exports": [
+     "coco",
+     "coco-mmdetection",
+     "createml",
+     "darknet",
+     "voc",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb"
+    ]
+   },
+   {
+    "id": "geoai-projects/street-vendor-detection/1",
+    "images": 52,
+    "splits": {
+     "valid": 3,
+     "test": 7,
+     "train": 42
+    },
+    "preprocessing": {},
+    "augmentation": {},
+    "clean": true,
+    "stretch": false,
+    "exports": [
+     "coco",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "geoai-projects/street-vendor-detection/2",
+   "geoai-projects/street-vendor-detection/1"
+  ],
+  "clean_unstretched_versions": [
+   "geoai-projects/street-vendor-detection/2",
+   "geoai-projects/street-vendor-detection/1"
+  ]
+ },
+ "public-2mrlb/street-vendors": {
+  "intent": "train",
+  "for": [
+   "street_cart"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 495,
+  "classes_api_unreliable": {
+   "street-vendor": 729
+  },
+  "versions": [
+   {
+    "id": "public-2mrlb/street-vendors/2",
+    "images": 495,
+    "splits": {
+     "train": 495
+    },
+    "preprocessing": {
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "coco-mmdetection",
+     "createml",
+     "darknet",
+     "mt-yolov6",
+     "multiclass",
+     "tensorflow",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov4pytorch",
+     "yolov5-obb",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   },
+   {
+    "id": "public-2mrlb/street-vendors/1",
+    "images": 210,
+    "splits": {
+     "train": 210
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "darknet",
+     "voc",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "public-2mrlb/street-vendors/2",
+   "public-2mrlb/street-vendors/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "mit-f83x1/street-vendors-india": {
+  "intent": "train",
+  "for": [
+   "street_cart"
+  ],
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 27,
+  "classes_api_unreliable": {
+   "Carts": 62
+  },
+  "versions": [
+   {
+    "id": "mit-f83x1/street-vendors-india/1",
+    "images": 59,
+    "splits": {
+     "valid": 6,
+     "test": 5,
+     "train": 48
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     },
+     "blur": {
+      "pixels": 10
+     },
+     "crop": {
+      "min": 0,
+      "percent": 20
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "multiclass",
+     "tensorflow",
+     "tfrecord",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov5-obb",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "kartezyencorp/aid-for-the-blind": {
+  "intent": "T2",
+  "t2_group": "crossing",
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 693,
+  "classes_api_unreliable": {
+   "Pedestrian Crossing": 282,
+   "Red PTL": 9,
+   "Car": 434,
+   "Green PTL": 1,
+   "Red Pedestrian Traffic Light": 47,
+   "Green Pedestrian Traffic Light": 66,
+   "Pedestrian Crossing C": 259,
+   "RTL": 21,
+   "Green TL C": 44,
+   "Person": 340,
+   "GTL": 23,
+   "Red TL C": 36
+  },
+  "versions": [
+   {
+    "id": "kartezyencorp/aid-for-the-blind/13",
+    "images": 1675,
+    "splits": {
+     "valid": 122,
+     "test": 80,
+     "train": 1473
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "Red Pedestrian Traffic Light": {
+        "override": "Red PTL"
+       },
+       "Green Pedestrian Traffic Light": {
+        "override": "Green PTL"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     },
+     "ninety": {
+      "clockwise": true,
+      "counter-clockwise": true,
+      "upside-down": true
+     },
+     "bbblur": {
+      "pixels": 10
+     },
+     "rgrayscale": {
+      "percent": 25
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/12",
+    "images": 1527,
+    "splits": {
+     "valid": 110,
+     "test": 73,
+     "train": 1344
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "Red Pedestrian Traffic Light": {
+        "override": "Red PTL"
+       },
+       "Green Pedestrian Traffic Light": {
+        "override": "Green PTL"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     },
+     "ninety": {
+      "clockwise": true,
+      "upside-down": true,
+      "counter-clockwise": true
+     },
+     "rgrayscale": {
+      "percent": 25
+     },
+     "bbblur": {
+      "pixels": 10
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/11",
+    "images": 1415,
+    "splits": {
+     "valid": 101,
+     "test": 67,
+     "train": 1247
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "Red Pedestrian Traffic Light": {
+        "override": "Red PTL"
+       },
+       "Green Pedestrian Traffic Light": {
+        "override": "Green PTL"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "ninety": {
+      "clockwise": true,
+      "upside-down": true,
+      "counter-clockwise": true
+     },
+     "bbblur": {
+      "pixels": 10
+     },
+     "rgrayscale": {
+      "percent": 25
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/10",
+    "images": 896,
+    "splits": {
+     "valid": 59,
+     "test": 43,
+     "train": 794
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "Red Pedestrian Traffic Light": {
+        "override": "Red PTL"
+       },
+       "Green Pedestrian Traffic Light": {
+        "override": "Green PTL"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "ninety": {
+      "clockwise": true,
+      "counter-clockwise": true,
+      "upside-down": true
+     },
+     "bbblur": {
+      "pixels": 10
+     },
+     "rgrayscale": {
+      "percent": 25
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/9",
+    "images": 748,
+    "splits": {
+     "valid": 47,
+     "test": 35,
+     "train": 666
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "Red Pedestrian Traffic Light": {
+        "override": "Red PTL"
+       },
+       "Green Pedestrian Traffic Light": {
+        "override": "Green PTL"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "ninety": {
+      "clockwise": true,
+      "upside-down": true,
+      "counter-clockwise": true
+     },
+     "bbblur": {
+      "pixels": 10
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/8",
+    "images": 438,
+    "splits": {
+     "valid": 22,
+     "test": 20,
+     "train": 396
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "Red Pedestrian Traffic Light": {
+        "override": "Red PTL"
+       },
+       "Green Pedestrian Traffic Light": {
+        "override": "Green PTL"
+       }
+      }
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "bbblur": {
+      "pixels": 10
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/6",
+    "images": 169,
+    "splits": {
+     "valid": 21,
+     "test": 19,
+     "train": 129
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "Red Pedestrian Traffic Light": {
+        "override": "Red PTL"
+       },
+       "Green Pedestrian Traffic Light": {
+        "override": "Green PTL"
+       }
+      }
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/5",
+    "images": 169,
+    "splits": {
+     "valid": 21,
+     "test": 19,
+     "train": 129
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "Red Pedestrian Traffic Light": {
+        "override": "Red PTL"
+       },
+       "Green Pedestrian Traffic Light": {
+        "override": "Green PTL"
+       }
+      }
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/4",
+    "images": 169,
+    "splits": {
+     "valid": 21,
+     "test": 19,
+     "train": 129
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     },
+     "remap": {
+      "labels": {
+       "Red Pedestrian Traffic Light": {
+        "override": "Red PTL"
+       },
+       "Green Pedestrian Traffic Light": {
+        "override": "Green PTL"
+       }
+      }
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "voc",
+     "yolov5pytorch",
+     "yolov7pytorch"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/3",
+    "images": 169,
+    "splits": {
+     "valid": 21,
+     "test": 19,
+     "train": 129
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/2",
+    "images": 56,
+    "splits": {
+     "valid": 10,
+     "test": 7,
+     "train": 39
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch",
+     "yolov7pytorch"
+    ]
+   },
+   {
+    "id": "kartezyencorp/aid-for-the-blind/1",
+    "images": 15,
+    "splits": {
+     "valid": 3,
+     "test": 2,
+     "train": 10
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "kartezyencorp/aid-for-the-blind/6",
+   "kartezyencorp/aid-for-the-blind/5",
+   "kartezyencorp/aid-for-the-blind/4",
+   "kartezyencorp/aid-for-the-blind/3",
+   "kartezyencorp/aid-for-the-blind/2",
+   "kartezyencorp/aid-for-the-blind/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "obstacles-for-blind-zjnnn/obstacles-for-blind": {
+  "intent": "T2",
+  "t2_group": "indoor",
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 725,
+  "classes_api_unreliable": {
+   "bed": 37,
+   "bus": 30,
+   "monkey": 10,
+   "bicycle": 25,
+   "headphones": 18,
+   "a sofa": 39,
+   "bag": 56,
+   "cow": 58,
+   "motorcycle": 4,
+   "wash basin": 30,
+   "bird": 26,
+   "rabbit": 31,
+   "Dish": 40,
+   "wardrobe": 29,
+   "pigeon": 39,
+   "tap": 29,
+   "tree": 162,
+   "goat": 22,
+   "Handle": 130,
+   "horse": 22,
+   "toilet": 11,
+   "phone": 42,
+   "Train": 8,
+   "refrigerator": 40,
+   "dog": 17,
+   "child": 67,
+   "cup": 35,
+   "washing machine": 7,
+   "chicken": 82,
+   "a glass": 44,
+   "donkey": 9,
+   "battery charger": 21,
+   "glasses": 21,
+   "ball": 6,
+   "computer": 52,
+   "hour": 13,
+   "car": 55,
+   "cat": 44,
+   "Fish": 39,
+   "table": 106,
+   "sheep": 24,
+   "Flask": 28,
+   "oven": 45,
+   "television": 31,
+   "chair": 276,
+   "column": 83,
+   "beside  table": 45,
+   "Lamppost": 40,
+   "airplane": 10,
+   "window": 77,
+   "jug": 13,
+   "desk": 39,
+   "person": 543,
+   "door": 215,
+   "Staircase": 49
+  },
+  "versions": [
+   {
+    "id": "obstacles-for-blind-zjnnn/obstacles-for-blind/5",
+    "images": 725,
+    "splits": {
+     "valid": 143,
+     "test": 73,
+     "train": 509
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "tensorflow",
+     "voc",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "obstacles-for-blind-zjnnn/obstacles-for-blind/4",
+    "images": 600,
+    "splits": {
+     "valid": 119,
+     "test": 60,
+     "train": 421
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": "640",
+      "format": "Stretch to",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov8"
+    ]
+   },
+   {
+    "id": "obstacles-for-blind-zjnnn/obstacles-for-blind/3",
+    "images": 600,
+    "splits": {
+     "valid": 119,
+     "test": 60,
+     "train": 421
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": "640",
+      "format": "Stretch to",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "obstacles-for-blind-zjnnn/obstacles-for-blind/2",
+    "images": 600,
+    "splits": {
+     "valid": 119,
+     "test": 60,
+     "train": 421
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": "640",
+      "format": "Stretch to",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "obstacles-for-blind-zjnnn/obstacles-for-blind/1",
+    "images": 600,
+    "splits": {
+     "valid": 119,
+     "test": 60,
+     "train": 421
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "obstacles-for-blind-zjnnn/obstacles-for-blind/5",
+   "obstacles-for-blind-zjnnn/obstacles-for-blind/4",
+   "obstacles-for-blind-zjnnn/obstacles-for-blind/3",
+   "obstacles-for-blind-zjnnn/obstacles-for-blind/2",
+   "obstacles-for-blind-zjnnn/obstacles-for-blind/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "lamao/sod-enect": {
+  "intent": "T2",
+  "t2_group": "street",
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 10000,
+  "classes_api_unreliable": {
+   "bus": 719,
+   "waste_container": 1961,
+   "bench": 1270,
+   "bicycle": 781,
+   "stairs": 793,
+   "truck": 549,
+   "tree": 2789,
+   "pole": 1222,
+   "curb": 991,
+   "fire_hydrant": 1143,
+   "spherical_roadblock": 2040,
+   "motorcycle": 664,
+   "street_light": 1633,
+   "stop_sign": 1144,
+   "warning_column": 1965,
+   "car": 3846,
+   "person": 4340,
+   "traffic_light": 1193,
+   "cane": 235,
+   "bus_stop": 391,
+   "dog": 677,
+   "train": 488
+  },
+  "versions": [
+   {
+    "id": "lamao/sod-enect/2",
+    "images": 24000,
+    "splits": {
+     "valid": 2000,
+     "test": 1000,
+     "train": 21000
+    },
+    "preprocessing": {
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {
+     "rotate": {
+      "degrees": 15
+     },
+     "image": {
+      "versions": 3
+     },
+     "bbshear": {
+      "horizontal": 15,
+      "vertical": 15
+     },
+     "noise": {
+      "percent": 5
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "createml",
+     "paligemma",
+     "tensorflow",
+     "tfrecord",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov12",
+     "yolov4pytorch",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   },
+   {
+    "id": "lamao/sod-enect/1",
+    "images": 10000,
+    "splits": {
+     "valid": 2000,
+     "test": 1000,
+     "train": 7000
+    },
+    "preprocessing": {
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "tensorflow",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "lamao/sod-enect/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf": {
+  "intent": "T2",
+  "t2_group": "street",
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 9183,
+  "classes_api_unreliable": {
+   "Tree": 2691,
+   "Electric pole": 1574,
+   "Traffic signs": 1600,
+   "Person": 2623,
+   "Dog": 1877,
+   "Car": 3975,
+   "Motorcycle": 1480,
+   "Bicycle": 1466,
+   "Bus": 1482,
+   "Uncovered manhole": 1003
+  },
+  "versions": [
+   {
+    "id": "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/11",
+    "images": 9183,
+    "splits": {
+     "valid": 865,
+     "test": 463,
+     "train": 7855
+    },
+    "preprocessing": {},
+    "augmentation": {},
+    "clean": true,
+    "stretch": false,
+    "exports": [
+     "benchmarker",
+     "clip",
+     "coco",
+     "coco-mmdetection",
+     "createml",
+     "darknet",
+     "multiclass",
+     "retinanet",
+     "tensorflow",
+     "tfrecord",
+     "voc",
+     "yolo26",
+     "yolokeras",
+     "yolov11",
+     "yolov12",
+     "yolov4pytorch",
+     "yolov4scaled",
+     "yolov5-obb",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   },
+   {
+    "id": "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/10",
+    "images": 9183,
+    "splits": {
+     "valid": 865,
+     "test": 463,
+     "train": 7855
+    },
+    "preprocessing": {},
+    "augmentation": {},
+    "clean": true,
+    "stretch": false,
+    "exports": [
+     "coco",
+     "tfrecord",
+     "voc",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/9",
+    "images": 15064,
+    "splits": {
+     "valid": 865,
+     "test": 463,
+     "train": 13736
+    },
+    "preprocessing": {
+     "auto-orient": true
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": false,
+    "exports": [
+     "coco",
+     "tensorflow",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/8",
+    "images": 14864,
+    "splits": {
+     "valid": 865,
+     "test": 463,
+     "train": 13536
+    },
+    "preprocessing": {
+     "auto-orient": true
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": false,
+    "exports": [
+     "tensorflow",
+     "voc",
+     "yolov5pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   },
+   {
+    "id": "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/7",
+    "images": 14454,
+    "splits": {
+     "valid": 848,
+     "test": 449,
+     "train": 13157
+    },
+    "preprocessing": {
+     "auto-orient": true
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": false,
+    "exports": [
+     "darknet",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/5",
+    "images": 5369,
+    "splits": {
+     "valid": 327,
+     "test": 174,
+     "train": 4868
+    },
+    "preprocessing": {
+     "auto-orient": true
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": false,
+    "exports": [
+     "coco",
+     "multiclass",
+     "tensorflow",
+     "tfrecord",
+     "voc",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb"
+    ]
+   },
+   {
+    "id": "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/3",
+    "images": 4448,
+    "splits": {
+     "valid": 273,
+     "test": 139,
+     "train": 4036
+    },
+    "preprocessing": {},
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": false,
+    "exports": [
+     "coco",
+     "coco-mmdetection",
+     "tensorflow",
+     "voc",
+     "yolokeras",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/11",
+   "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/10"
+  ],
+  "clean_unstretched_versions": [
+   "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/11",
+   "visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf/10"
+  ]
+ },
+ "thesis-test-dataset/pedestrian-obstacle-detection": {
+  "intent": "T2",
+  "t2_group": "street",
+  "checked_on": "2026-09-29",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 3399,
+  "classes_api_unreliable": {
+   "crosswalk": 844,
+   "barrier": 470,
+   "person": 3931,
+   "stairs": 409,
+   "animal": 669,
+   "stall": 471,
+   "pole": 891,
+   "hazard-sign": 334,
+   "vehicle": 1602,
+   "bike": 793
+  },
+  "versions": [
+   {
+    "id": "thesis-test-dataset/pedestrian-obstacle-detection/6",
+    "images": 3399,
+    "splits": {
+     "valid": 3399
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     },
+     "contrast": {
+      "type": "Adaptive Equalization"
+     }
+    },
+    "augmentation": {
+     "rgrayscale": {
+      "percent": 18
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     },
+     "exposure": {
+      "percent": 15
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     },
+     "shear": {
+      "horizontal": 14,
+      "vertical": 13
+     },
+     "rotate": {
+      "degrees": 15
+     },
+     "image": {
+      "versions": 3
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolo26",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "thesis-test-dataset/pedestrian-obstacle-detection/4",
+    "images": 5930,
+    "splits": {
+     "valid": 726,
+     "test": 142,
+     "train": 5062
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "contrast": {
+      "type": "Adaptive Equalization"
+     },
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 2
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     },
+     "exposure": {
+      "percent": 15
+     },
+     "rgrayscale": {
+      "percent": 18
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolo26",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "thesis-test-dataset/pedestrian-obstacle-detection/3",
+    "images": 6042,
+    "splits": {
+     "valid": 512,
+     "test": 244,
+     "train": 5286
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "contrast": {
+      "type": "Adaptive Equalization"
+     },
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 2
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     },
+     "exposure": {
+      "percent": 15
+     },
+     "rgrayscale": {
+      "percent": 18
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolo26",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "thesis-test-dataset/pedestrian-obstacle-detection/2",
+    "images": 6042,
+    "splits": {
+     "valid": 512,
+     "test": 244,
+     "train": 5286
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "contrast": {
+      "type": "Adaptive Equalization"
+     },
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 2
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     },
+     "exposure": {
+      "percent": 15
+     },
+     "rgrayscale": {
+      "percent": 18
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": true
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolo26",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "graduation-project-cvgcw/vechicle-annotation": {
+  "intent": "egypt",
+  "for": [
+   "bus",
+   "car",
+   "motorcycle",
+   "truck",
+   "tuk_tuk"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 2301,
+  "classes_api_unreliable": {
+   "toktok": 906,
+   "motorcycle": 492,
+   "bus": 203,
+   "microbus": 688,
+   "small truck": 747,
+   "car": 963,
+   "truck": 942,
+   "suzuki": 140
+  },
+  "versions": [
+   {
+    "id": "graduation-project-cvgcw/vechicle-annotation/8",
+    "images": 5859,
+    "splits": {
+     "valid": 463,
+     "test": 57,
+     "train": 5339
+    },
+    "preprocessing": {
+     "contrast": {
+      "type": "Contrast Stretching"
+     },
+     "resize": {
+      "width": "416",
+      "format": "Stretch to",
+      "height": "416"
+     },
+     "static-crop": {
+      "y_min": 14,
+      "x_max": 85,
+      "y_max": 86,
+      "x_min": 11
+     }
+    },
+    "augmentation": {
+     "bbninety": {
+      "clockwise": true,
+      "upside-down": false,
+      "counter-clockwise": true
+     },
+     "image": {
+      "versions": 3
+     },
+     "bbshear": {
+      "horizontal": 15,
+      "vertical": 15
+     },
+     "bbexposure": {
+      "percent": 23
+     },
+     "bbnoise": {
+      "percent": 3
+     },
+     "bbbrightness": {
+      "brighten": true,
+      "percent": 22,
+      "darken": true
+     },
+     "bbcrop": {
+      "min": 0,
+      "percent": 16
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov5-obb",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "graduation-project-cvgcw/vechicle-annotation/7",
+    "images": 5863,
+    "splits": {
+     "valid": 463,
+     "test": 57,
+     "train": 5343
+    },
+    "preprocessing": {
+     "contrast": {
+      "type": "Contrast Stretching"
+     },
+     "resize": {
+      "format": "Stretch to",
+      "width": "416",
+      "height": "416"
+     },
+     "static-crop": {
+      "y_min": 14,
+      "x_max": 85,
+      "y_max": 86,
+      "x_min": 11
+     }
+    },
+    "augmentation": {
+     "saturation": {
+      "percent": 25
+     },
+     "image": {
+      "versions": 3
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 35,
+      "darken": true
+     },
+     "shear": {
+      "horizontal": 15,
+      "vertical": 15
+     },
+     "ninety": {
+      "clockwise": true,
+      "upside-down": false,
+      "counter-clockwise": true
+     },
+     "noise": {
+      "percent": 4
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "graduation-project-cvgcw/vechicle-annotation/6",
+    "images": 9361,
+    "splits": {
+     "valid": 995,
+     "test": 173,
+     "train": 8193
+    },
+    "preprocessing": {
+     "isolate": true,
+     "contrast": {
+      "type": "Contrast Stretching"
+     },
+     "resize": {
+      "format": "Stretch to",
+      "width": "416",
+      "height": "416"
+     },
+     "static-crop": {
+      "y_min": 15,
+      "x_max": 81,
+      "y_max": 84,
+      "x_min": 14
+     }
+    },
+    "augmentation": {
+     "saturation": {
+      "percent": 25
+     },
+     "image": {
+      "versions": 3
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 35,
+      "darken": true
+     },
+     "shear": {
+      "horizontal": 15,
+      "vertical": 15
+     },
+     "ninety": {
+      "clockwise": true,
+      "counter-clockwise": true,
+      "upside-down": false
+     },
+     "noise": {
+      "percent": 7
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     },
+     "crop": {
+      "min": 0,
+      "percent": 25
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "graduation-project-cvgcw/vechicle-annotation/5",
+    "images": 4167,
+    "splits": {
+     "valid": 237,
+     "test": 51,
+     "train": 3879
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     },
+     "static-crop": {
+      "y_min": 13,
+      "x_max": 81,
+      "y_max": 84,
+      "x_min": 14
+     },
+     "grayscale": true
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "noise": {
+      "percent": 5
+     },
+     "crop": {
+      "min": 0,
+      "percent": 21
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "graduation-project-cvgcw/vechicle-annotation/4",
+    "images": 1970,
+    "splits": {
+     "valid": 118,
+     "test": 43,
+     "train": 1809
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "noise": {
+      "percent": 3
+     },
+     "crop": {
+      "min": 0,
+      "percent": 20
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolo26",
+     "yolov5-obb",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "graduation-project-cvgcw/vechicle-annotation/2",
+    "images": 6,
+    "splits": {
+     "valid": 1,
+     "test": 1,
+     "train": 4
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 416,
+      "format": "Stretch to",
+      "height": 416
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolo26",
+     "yolov5pytorch"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "graduation-project-cvgcw/vechicle-annotation/2"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "gradworkfinal/vechiles-vlfpb": {
+  "intent": "egypt",
+  "for": [
+   "bus",
+   "car",
+   "motorcycle",
+   "truck",
+   "tuk_tuk"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "instance-segmentation",
+  "images": 5272,
+  "classes_api_unreliable": {
+   "Bus": 6120,
+   "Toktok": 6767,
+   "Truck": 5434,
+   "Car": 13366,
+   "MotorCycle": 12060
+  },
+  "versions": [
+   {
+    "id": "gradworkfinal/vechiles-vlfpb/22",
+    "images": 5272,
+    "splits": {
+     "valid": 1054,
+     "test": 525,
+     "train": 3693
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Fit within",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": false,
+    "exports": [
+     "coco",
+     "coco-segmentation",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "gradworkfinal/vechiles-vlfpb/22"
+  ],
+  "clean_unstretched_versions": [
+   "gradworkfinal/vechiles-vlfpb/22"
+  ]
+ },
+ "smart-road-3/smart-road-24": {
+  "intent": "egypt",
+  "for": [
+   "person",
+   "car",
+   "bus",
+   "tuk_tuk",
+   "traffic_light",
+   "traffic_sign",
+   "pole"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 909,
+  "classes_api_unreliable": {
+   "Lamb-post": 2,
+   "Bike": 39,
+   "Ambulance": 68,
+   "Traffic-light": 156,
+   "TokTok": 56,
+   "Motorcycle": 243,
+   "Person": 727,
+   "Pickup": 62,
+   "Bus": 237,
+   "16-Wheelers": 87,
+   "Police-car": 182,
+   "Fire-truck": 114,
+   "MiniBus": 97,
+   "Car": 3342,
+   "Ad-signs": 195,
+   "Traffic-sign": 102,
+   "Truck": 160
+  },
+  "versions": [
+   {
+    "id": "smart-road-3/smart-road-24/2",
+    "images": 909,
+    "splits": {
+     "valid": 179,
+     "test": 106,
+     "train": 624
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolo26",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "smart-road-3/smart-road-24/1",
+    "images": 909,
+    "splits": {
+     "valid": 179,
+     "test": 106,
+     "train": 624
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov11",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "smart-road-3/smart-road-24/2",
+   "smart-road-3/smart-road-24/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "test-aa7ak/smart-roads-v4-g86fo": {
+  "intent": "egypt",
+  "for": [
+   "person",
+   "car",
+   "bus",
+   "tuk_tuk",
+   "traffic_light",
+   "traffic_sign",
+   "pole"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 993,
+  "classes_api_unreliable": {
+   "Ambulance": 2,
+   "Traffic-sign": 288,
+   "Traffic-light": 157,
+   "Motorcycle": 351,
+   "Bus": 229,
+   "Person": 932,
+   "Bike": 130,
+   "Car": 3097,
+   "Truck": 260,
+   "TokTok": 298,
+   "Fire-truck": 0,
+   "Police-car": 3,
+   "Pickup": 143,
+   "16-Wheelers": 97,
+   "Ad-signs": 581,
+   "MiniBus": 97,
+   "Lamb-post": 59
+  },
+  "versions": [
+   {
+    "id": "test-aa7ak/smart-roads-v4-g86fo/2",
+    "images": 993,
+    "splits": {
+     "valid": 187,
+     "test": 154,
+     "train": 652
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov8",
+     "yolov9"
+    ]
+   },
+   {
+    "id": "test-aa7ak/smart-roads-v4-g86fo/1",
+    "images": 993,
+    "splits": {
+     "valid": 187,
+     "test": 154,
+     "train": 652
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "test-aa7ak/smart-roads-v4-g86fo/2",
+   "test-aa7ak/smart-roads-v4-g86fo/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "test-v1/smart-roads-v5": {
+  "intent": "egypt",
+  "for": [
+   "person",
+   "car",
+   "bus",
+   "tuk_tuk",
+   "traffic_light",
+   "traffic_sign",
+   "pole"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 935,
+  "classes_api_unreliable": {
+   "Fire-truck": 0,
+   "Lamb-post": 12,
+   "Ambulance": 44,
+   "Person": 1841,
+   "Traffic-sign": 17,
+   "Traffic-light": 66,
+   "Bus": 446,
+   "MiniBus": 121,
+   "TokTok": 212,
+   "Motorcycle": 365,
+   "Bike": 249,
+   "Car": 1317,
+   "Police-car": 34,
+   "Ad-signs": 272,
+   "16-Wheelers": 18,
+   "Pickup": 40,
+   "Truck": 222
+  },
+  "versions": [
+   {
+    "id": "test-v1/smart-roads-v5/1",
+    "images": 935,
+    "splits": {
+     "valid": 186,
+     "test": 94,
+     "train": 655
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "test-v1/smart-roads-v5/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "asas-v9zso/smart-roads-v3-x8jem": {
+  "intent": "egypt",
+  "for": [
+   "person",
+   "car",
+   "bus",
+   "tuk_tuk",
+   "traffic_light",
+   "traffic_sign",
+   "pole"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 899,
+  "classes_api_unreliable": {
+   "bus": 247,
+   "MiniBus": 0,
+   "TokTok": 0,
+   "Pickup": 0,
+   "16-Wheelers": 0,
+   "Ad-signs": 0,
+   "police-car": 8,
+   "Truck": 0,
+   "ambulance": 1,
+   "bike": 7,
+   "motorcycle": 117,
+   "lamp-post": 0,
+   "Traffic-sign": 0,
+   "car": 1087,
+   "person": 622,
+   "fire-truck": 24,
+   "traffic-light": 28
+  },
+  "versions": [],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "test2-dn3nz/roads-eivft": {
+  "intent": "egypt",
+  "for": [
+   "person",
+   "car",
+   "bus",
+   "tuk_tuk",
+   "traffic_light",
+   "traffic_sign",
+   "pole"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 860,
+  "classes_api_unreliable": {
+   "Ambulance": 0,
+   "Bike": 7,
+   "Fire-truck": 0,
+   "TokTok": 0,
+   "Person": 238,
+   "Motorcycle": 23,
+   "Lamb-post": 4,
+   "Police-car": 5,
+   "Pickup": 194,
+   "Bus": 56,
+   "16-Wheelers": 11,
+   "Truck": 58,
+   "Traffic-light": 147,
+   "MiniBus": 45,
+   "Car": 2131,
+   "Traffic-sign": 140,
+   "Ad-signs": 359
+  },
+  "versions": [
+   {
+    "id": "test2-dn3nz/roads-eivft/2",
+    "images": 860,
+    "splits": {
+     "valid": 172,
+     "test": 86,
+     "train": 602
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "test2-dn3nz/roads-eivft/1",
+    "images": 860,
+    "splits": {
+     "valid": 172,
+     "test": 86,
+     "train": 602
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "test2-dn3nz/roads-eivft/2",
+   "test2-dn3nz/roads-eivft/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "mina-7grfn/smart-roads-s5tyd": {
+  "intent": "egypt",
+  "for": [
+   "person",
+   "car",
+   "bus",
+   "tuk_tuk",
+   "traffic_light",
+   "traffic_sign",
+   "pole"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 800,
+  "classes_api_unreliable": {
+   "Traffic-sign": 1,
+   "Traffic-light": 18,
+   "Fire-truck": 0,
+   "Ambulance": 1,
+   "Lamb-post": 2,
+   "Pickup": 25,
+   "Motorcycle": 204,
+   "Police-car": 7,
+   "Person": 860,
+   "Bike": 116,
+   "TokTok": 125,
+   "Ad-signs": 324,
+   "Truck": 189,
+   "MiniBus": 54,
+   "Car": 3475,
+   "Bus": 607,
+   "16-Wheelers": 107
+  },
+  "versions": [
+   {
+    "id": "mina-7grfn/smart-roads-s5tyd/1",
+    "images": 800,
+    "splits": {
+     "valid": 160,
+     "test": 80,
+     "train": 560
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "mina-7grfn/smart-roads-s5tyd/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "ahmed-haytham/cairo-car-v3": {
+  "intent": "egypt",
+  "for": [
+   "car",
+   "motorcycle",
+   "person"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 598,
+  "classes_api_unreliable": {
+   "motorbike": 77,
+   "car": 2013,
+   "person": 1140
+  },
+  "versions": [
+   {
+    "id": "ahmed-haytham/cairo-car-v3/7",
+    "images": 1430,
+    "splits": {
+     "valid": 157,
+     "test": 25,
+     "train": 1248
+    },
+    "preprocessing": {
+     "resize": {
+      "width": "600",
+      "format": "Stretch to",
+      "height": "600"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 23
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 33,
+      "darken": true
+     },
+     "ninety": {
+      "clockwise": true,
+      "counter-clockwise": true,
+      "upside-down": true
+     },
+     "mosaic": true,
+     "blur": {
+      "pixels": 2
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "tensorflow",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "ahmed-haytham/cairo-car-v3/6",
+    "images": 1430,
+    "splits": {
+     "valid": 157,
+     "test": 25,
+     "train": 1248
+    },
+    "preprocessing": {
+     "resize": {
+      "width": "600",
+      "format": "Stretch to",
+      "height": "600"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 23
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 33,
+      "darken": true
+     },
+     "mosaic": true,
+     "blur": {
+      "pixels": 2
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "voc",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "ahmed-haytham/cairo-car-v3/5",
+    "images": 598,
+    "splits": {
+     "valid": 157,
+     "test": 25,
+     "train": 416
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": "600",
+      "height": "600"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "darknet",
+     "mt-yolov6",
+     "voc",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "ahmed-haytham/cairo-car-v3/4",
+    "images": 2442,
+    "splits": {
+     "valid": 698,
+     "test": 92,
+     "train": 1652
+    },
+    "preprocessing": {
+     "isolate": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 416,
+      "height": 416
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 1
+     },
+     "bbrotate": {
+      "degrees": 20
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": []
+   },
+   {
+    "id": "ahmed-haytham/cairo-car-v3/3",
+    "images": 5742,
+    "splits": {
+     "valid": 698,
+     "test": 92,
+     "train": 4952
+    },
+    "preprocessing": {
+     "isolate": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 416,
+      "height": 416
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "bbrotate": {
+      "degrees": 20
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "ahmed-haytham/cairo-car-v3/2",
+    "images": 598,
+    "splits": {
+     "valid": 88,
+     "test": 60,
+     "train": 450
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": 416,
+      "height": 416
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "ahmed-haytham/cairo-car-v3/1",
+    "images": 1404,
+    "splits": {
+     "valid": 88,
+     "test": 60,
+     "train": 1256
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 416,
+      "height": 416
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "bbblur": {
+      "pixels": 10
+     },
+     "bbbrightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "ahmed-haytham/cairo-car-v3/5",
+   "ahmed-haytham/cairo-car-v3/2"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "lynkeus03/vehicle-detection-by9xs": {
+  "intent": "egypt",
+  "for": [
+   "bus",
+   "car",
+   "motorcycle",
+   "truck"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 9211,
+  "classes_api_unreliable": {
+   "motorbike": 15074,
+   "bus": 6696,
+   "microbus": 3593,
+   "car": 27579,
+   "truck": 1559,
+   "pickup-van": 4277
+  },
+  "versions": [
+   {
+    "id": "lynkeus03/vehicle-detection-by9xs/3",
+    "images": 9211,
+    "splits": {
+     "train": 9211
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "clip",
+     "coco",
+     "coco-mmdetection",
+     "createml",
+     "darknet",
+     "multiclass",
+     "retinanet",
+     "tensorflow",
+     "tfrecord",
+     "voc",
+     "yolo26",
+     "yolokeras",
+     "yolov11",
+     "yolov12",
+     "yolov4pytorch",
+     "yolov4scaled",
+     "yolov5-obb",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "lynkeus03/vehicle-detection-by9xs/3"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "lynkeus/vehicle-detection-mgjdd": {
+  "intent": "egypt",
+  "for": [
+   "bus",
+   "car",
+   "motorcycle",
+   "truck"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 9559,
+  "classes_api_unreliable": {
+   "bus": 8173,
+   "motorbike": 17636,
+   "microbus": 3924,
+   "car": 18072,
+   "truck": 493,
+   "pickup-van": 4999
+  },
+  "versions": [
+   {
+    "id": "lynkeus/vehicle-detection-mgjdd/3",
+    "images": 9559,
+    "splits": {
+     "train": 9559
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "coco-mmdetection",
+     "darknet",
+     "mt-yolov6",
+     "multiclass",
+     "retinanet",
+     "tensorflow",
+     "tfrecord",
+     "voc",
+     "yolo26",
+     "yolov11",
+     "yolov12",
+     "yolov4pytorch",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb",
+     "yolov9"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "lynkeus/vehicle-detection-mgjdd/3"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "gp-lukld/tuktuk-vluff": {
+  "intent": "egypt",
+  "for": [
+   "tuk_tuk"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 244,
+  "classes_api_unreliable": {
+   "rickshaw": 311
+  },
+  "versions": [
+   {
+    "id": "gp-lukld/tuktuk-vluff/1",
+    "images": 244,
+    "splits": {
+     "valid": 51,
+     "test": 11,
+     "train": 182
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov11",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "gp-lukld/tuktuk-vluff/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "meds-workspace-ss286/urbansense": {
+  "intent": "egypt",
+  "for": [
+   "tuk_tuk"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 329,
+  "classes_api_unreliable": {
+   "toktok": 373
+  },
+  "versions": [
+   {
+    "id": "meds-workspace-ss286/urbansense/1",
+    "images": 329,
+    "splits": {
+     "valid": 33,
+     "test": 33,
+     "train": 263
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 512,
+      "height": 512
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "meds-workspace-ss286/urbansense/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "eman-nc8th/truck_clss": {
+  "intent": "egypt",
+  "for": [
+   "tuk_tuk",
+   "truck"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 622,
+  "classes_api_unreliable": {
+   "toktok": 111,
+   "truck-clss": 1097
+  },
+  "versions": [
+   {
+    "id": "eman-nc8th/truck_clss/4",
+    "images": 1177,
+    "splits": {
+     "valid": 45,
+     "test": 46,
+     "train": 1086
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 512,
+      "height": 512
+     }
+    },
+    "augmentation": {
+     "saturation": {
+      "percent": 8
+     },
+     "image": {
+      "versions": 3
+     },
+     "camera-gain": {
+      "variance_scale": 0.03
+     },
+     "brightness": {
+      "percent": 4,
+      "brighten": true,
+      "darken": true
+     },
+     "noise": {
+      "percent": 0.3
+     },
+     "hue": {
+      "degrees": 21
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov11"
+    ]
+   },
+   {
+    "id": "eman-nc8th/truck_clss/3",
+    "images": 1207,
+    "splits": {
+     "valid": 39,
+     "test": 37,
+     "train": 1131
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 512,
+      "height": 512
+     }
+    },
+    "augmentation": {
+     "saturation": {
+      "percent": 8
+     },
+     "image": {
+      "versions": 3
+     },
+     "camera-gain": {
+      "variance_scale": 0.03
+     },
+     "brightness": {
+      "percent": 4,
+      "brighten": true,
+      "darken": true
+     },
+     "noise": {
+      "percent": 0.3
+     },
+     "hue": {
+      "degrees": 21
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": []
+   },
+   {
+    "id": "eman-nc8th/truck_clss/2",
+    "images": 796,
+    "splits": {
+     "valid": 31,
+     "test": 30,
+     "train": 735
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 512,
+      "height": 512
+     }
+    },
+    "augmentation": {
+     "saturation": {
+      "percent": 8
+     },
+     "image": {
+      "versions": 3
+     },
+     "camera-gain": {
+      "variance_scale": 0.03
+     },
+     "brightness": {
+      "percent": 4,
+      "brighten": true,
+      "darken": true
+     },
+     "noise": {
+      "percent": 0.3
+     },
+     "hue": {
+      "degrees": 21
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov11"
+    ]
+   },
+   {
+    "id": "eman-nc8th/truck_clss/1",
+    "images": 918,
+    "splits": {
+     "train": 918
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 512,
+      "height": 512
+     }
+    },
+    "augmentation": {
+     "saturation": {
+      "percent": 8
+     },
+     "image": {
+      "versions": 3
+     },
+     "camera-gain": {
+      "variance_scale": 0.03
+     },
+     "brightness": {
+      "percent": 4,
+      "brighten": true,
+      "darken": true
+     },
+     "noise": {
+      "percent": 0.3
+     },
+     "hue": {
+      "degrees": 21
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov11"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "graduation-project-rtgrc/tuk-tuk-labelling": {
+  "intent": "egypt",
+  "for": [
+   "tuk_tuk"
+  ],
+  "checked_on": "2026-10-01",
+  "license": "MIT",
+  "type": "object-detection",
+  "images": 277,
+  "classes_api_unreliable": {
+   "rickshaw": 383
+  },
+  "versions": [
+   {
+    "id": "graduation-project-rtgrc/tuk-tuk-labelling/1",
+    "images": 277,
+    "splits": {
+     "valid": 55,
+     "train": 222
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "width": 640,
+      "format": "Stretch to",
+      "height": 640
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "darknet",
+     "voc",
+     "yolokeras",
+     "yolov11",
+     "yolov12",
+     "yolov5-obb",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov9"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "graduation-project-rtgrc/tuk-tuk-labelling/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "custom-yolov8-ihpb2/new-egyptian-currency": {
+  "note": "Phase2a currency",
+  "checked_on": "2026-10-11",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 6044,
+  "classes_api_unreliable": {
+   "0": 340,
+   "1": 432,
+   "2": 402,
+   "3": 429,
+   "4": 422,
+   "5": 425,
+   "6": 420,
+   "7": 417,
+   "8": 429,
+   "9": 402,
+   "10": 427,
+   "11": 420,
+   "12": 538,
+   "13": 539
+  },
+  "versions": [
+   {
+    "id": "custom-yolov8-ihpb2/new-egyptian-currency/3",
+    "images": 15134,
+    "splits": {
+     "valid": 1001,
+     "test": 498,
+     "train": 13635
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 15
+     },
+     "noise": {
+      "percent": 0.1
+     },
+     "crop": {
+      "min": 0,
+      "percent": 20
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "multiclass",
+     "tensorflow",
+     "yolo26",
+     "yolov11",
+     "yolov12",
+     "yolov7pytorch",
+     "yolov8",
+     "yolov8-obb"
+    ]
+   },
+   {
+    "id": "custom-yolov8-ihpb2/new-egyptian-currency/2",
+    "images": 13783,
+    "splits": {
+     "valid": 1137,
+     "test": 574,
+     "train": 12072
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "rotate": {
+      "degrees": 15
+     },
+     "noise": {
+      "percent": 0.1
+     },
+     "crop": {
+      "min": 0,
+      "percent": 20
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch",
+     "yolov8"
+    ]
+   },
+   {
+    "id": "custom-yolov8-ihpb2/new-egyptian-currency/1",
+    "images": 5735,
+    "splits": {
+     "valid": 1137,
+     "test": 574,
+     "train": 4024
+    },
+    "preprocessing": {
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {},
+    "clean": true,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "yolov5pytorch",
+     "yolov8",
+     "yolov9"
+    ]
+   }
+  ],
+  "clean_versions": [
+   "custom-yolov8-ihpb2/new-egyptian-currency/1"
+  ],
+  "clean_unstretched_versions": []
+ },
+ "shahd-ecgvq/egyptian-banknote00-ykioa": {
+  "note": "Phase2a banknote-test candidate",
+  "checked_on": "2026-10-11",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 2680,
+  "classes_api_unreliable": {
+   "0.25 pound": 10,
+   "100 pounds": 520,
+   "5 pounds": 511,
+   "20 pounds": 503,
+   "20Egp": 1,
+   "10 pound new": 330,
+   "200 pounds": 567,
+   "1 pound m": 104,
+   "0.50 pound m": 36,
+   "0.25 pound m": 1,
+   "50 pounds": 573,
+   "0.50 pound": 11,
+   "50Egp": 1,
+   "10 pound": 572,
+   "1 pound": 488
+  },
+  "versions": [
+   {
+    "id": "shahd-ecgvq/egyptian-banknote00-ykioa/2",
+    "images": 6560,
+    "splits": {
+     "valid": 429,
+     "test": 311,
+     "train": 5820
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     },
+     "remap": {
+      "labels": {}
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     },
+     "rotate": {
+      "degrees": 15
+     },
+     "shear": {
+      "horizontal": 10,
+      "vertical": 10
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   },
+   {
+    "id": "shahd-ecgvq/egyptian-banknote00-ykioa/1",
+    "images": 6560,
+    "splits": {
+     "valid": 429,
+     "test": 311,
+     "train": 5820
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     },
+     "remap": {
+      "labels": {}
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     },
+     "rotate": {
+      "degrees": 15
+     },
+     "shear": {
+      "horizontal": 10,
+      "vertical": 10
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "shahd-ecgvq/moneyyyyyyy": {
+  "note": "Phase2a banknote-test candidate",
+  "checked_on": "2026-10-11",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 932,
+  "classes_api_unreliable": {
+   "5": 74,
+   "50": 114,
+   "100": 149,
+   "200": 109,
+   "currencyyyyy": 0,
+   "20 new": 294,
+   "20 old": 118,
+   "one pound": 25,
+   "10 old": 35,
+   "10 new": 237
+  },
+  "versions": [
+   {
+    "id": "shahd-ecgvq/moneyyyyyyy/1",
+    "images": 2062,
+    "splits": {
+     "valid": 349,
+     "test": 15,
+     "train": 1698
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "height": 640,
+      "width": 640
+     },
+     "remap": {
+      "labels": {}
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     },
+     "ninety": {
+      "clockwise": true,
+      "counter-clockwise": true,
+      "upside-down": false
+     },
+     "rotate": {
+      "degrees": 15
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov11",
+     "yolov5pytorch"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "shahd-ecgvq/banknote-8nh4c-d8ctj": {
+  "note": "Phase2a banknote-test candidate",
+  "checked_on": "2026-10-11",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 696,
+  "classes_api_unreliable": {
+   "fifteen": 19,
+   "fifteen_back": 11,
+   "twenty_back": 94,
+   "money": 4,
+   "twenty": 104,
+   "ten_back": 140,
+   "hundred": 104,
+   "two_hundred": 76,
+   "Fifty_back": 212,
+   "two_hundred_back": 67,
+   "five_pound": 129,
+   "five_back": 133,
+   "Fifty": 246,
+   "ten": 133
+  },
+  "versions": [
+   {
+    "id": "shahd-ecgvq/banknote-8nh4c-d8ctj/1",
+    "images": 1666,
+    "splits": {
+     "valid": 167,
+     "test": 44,
+     "train": 1455
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": "640",
+      "height": "640"
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     },
+     "rotate": {
+      "degrees": 15
+     },
+     "shear": {
+      "horizontal": 10,
+      "vertical": 10
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "yolov5pytorch"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ },
+ "customyolo/egypt-banknote-b3jlr": {
+  "note": "Phase2a banknote-test candidate",
+  "checked_on": "2026-10-11",
+  "license": "CC BY 4.0",
+  "type": "object-detection",
+  "images": 1000,
+  "classes_api_unreliable": {
+   "5Egp": 308,
+   "200Egp": 307,
+   "50Egp": 306,
+   "100Egp": 329,
+   "10Egp": 327,
+   "20Egp": 330
+  },
+  "versions": [
+   {
+    "id": "customyolo/egypt-banknote-b3jlr/1",
+    "images": 2396,
+    "splits": {
+     "valid": 200,
+     "test": 100,
+     "train": 2096
+    },
+    "preprocessing": {
+     "auto-orient": true,
+     "resize": {
+      "format": "Stretch to",
+      "width": 640,
+      "height": 640
+     }
+    },
+    "augmentation": {
+     "image": {
+      "versions": 3
+     },
+     "brightness": {
+      "brighten": true,
+      "percent": 25,
+      "darken": true
+     },
+     "hue": {
+      "degrees": 4
+     },
+     "flip": {
+      "horizontal": true,
+      "vertical": false
+     }
+    },
+    "clean": false,
+    "stretch": true,
+    "exports": [
+     "coco",
+     "voc",
+     "yolov11",
+     "yolov5pytorch",
+     "yolov7pytorch",
+     "yolov8"
+    ]
+   }
+  ],
+  "clean_versions": [],
+  "clean_unstretched_versions": []
+ }
+}

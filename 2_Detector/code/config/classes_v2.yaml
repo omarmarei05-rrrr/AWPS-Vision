@@ -1,0 +1,18 @@
+# AWPS detector v2 taxonomy (D62/D64): 34 v1 classes + banknote + text (D56) + 11 new classes (ids 36-46).
+# Used for the v2 eval (AWPS_CLASSES=config/classes_v2.yaml); config/classes.yaml (v1) is untouched.
+version: 2
+base: config/classes.yaml          # ids 0-33 = v1, same names and order
+added:
+  - {id: 34, name: banknote, tier: C, description: "paper banknote (presence only; value reading = currency model, D55)"}
+  - {id: 35, name: text,     tier: C, description: "block of legible text; trigger for OCR (D55/D62)"}
+  - {id: 36, name: book,         tier: C, description: "book (D61)"}
+  - {id: 37, name: bowl,         tier: C, description: "bowl (D61)"}
+  - {id: 38, name: plate,        tier: C, description: "plate (D61)"}
+  - {id: 39, name: remote,       tier: C, description: "remote control (D61)"}
+  - {id: 40, name: keyboard,     tier: C, description: "computer keyboard (D61)"}
+  - {id: 41, name: potted_plant, tier: C, description: "potted plant (D61)"}
+  - {id: 42, name: clock,        tier: C, description: "clock (D61)"}
+  - {id: 43, name: umbrella,     tier: C, description: "umbrella (D61)"}
+  - {id: 44, name: lamp,         tier: C, description: "lamp (D61)"}
+  - {id: 45, name: vase,         tier: C, description: "vase (D61)"}
+  - {id: 46, name: mouse,        tier: C, description: "computer mouse (D61)"}

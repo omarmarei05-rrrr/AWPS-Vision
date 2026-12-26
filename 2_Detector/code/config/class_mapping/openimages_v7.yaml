@@ -1,0 +1,58 @@
+# Open Images V7 boxable class display name -> AWPS class.
+# Open Images draws boxes for every instance of an image's verified-positive labels, so a class
+# is treated as exhaustive where it has boxes, EXCEPT merged classes that come from several OI
+# labels (e.g. person = Person/Man/Woman/Boy/Girl): a "Man" box does not imply "Woman" was
+# checked. IsGroupOf boxes are dropped and make that class non-exhaustive for the image.
+source: openimages_v7
+match: exact
+exhaustive_policy: present
+never_exhaustive: [person, car, table, sofa, bag, cup, traffic_sign, truck]
+
+map:
+  Person: person
+  Man: person
+  Woman: person
+  Boy: person
+  Girl: person
+  Car: car
+  Taxi: car
+  Van: car
+  Bus: bus
+  Truck: truck
+  Motorcycle: motorcycle
+  Bicycle: bicycle
+  Dog: dog
+  Cat: cat
+  Stairs: stairs
+  Street light: pole
+  Door: door
+  Traffic light: traffic_light
+  Traffic sign: traffic_sign
+  Stop sign: traffic_sign
+  Bench: bench
+  Chair: chair
+  Table: table
+  Kitchen & dining room table: table
+  Desk: table
+  Coffee table: table
+  Couch: sofa
+  Sofa bed: sofa
+  Studio couch: sofa
+  Bed: bed
+  Waste container: trash_bin
+  Fire hydrant: fire_hydrant
+  Toilet: toilet
+  Sink: sink
+  Refrigerator: refrigerator
+  Microwave oven: microwave
+  Television: tv
+  Bottle: bottle
+  Mug: cup
+  Coffee cup: cup
+  Mobile phone: cell_phone
+  Laptop: laptop
+  Backpack: bag
+  Handbag: bag
+  Suitcase: bag
+# Not mapped on purpose: Cart (mixes shopping carts, horse carts; street_cart needs audited
+# data), Ambulance/Limousine (rare, ambiguous car/truck), Computer monitor (not tv in AWPS).

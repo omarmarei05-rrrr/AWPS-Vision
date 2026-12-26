@@ -1,0 +1,29 @@
+# v2_preview (D56): fine-tune Baseline A to 36 classes (34 v1 + banknote + text). NOT approved yet:
+# needs "training_runs: v2_preview approved" (Omar). Colab L4.
+# Data = v1 restore (awps_labels_pseudo.zip) + v2p overlay (tools/build_v2p.py --write) unzipped on
+# top; data_v2p.yaml uses image lists (held-out COCO text-test images stay out of train).
+# Model: Baseline A best.pt with the detection head expanded 34 -> 36 classes (rows 0-33 copied,
+# rows 34/35 new) - training/expand_head.py, smoke-tested on CPU before the run.
+run_id: v2_preview
+model: ${DRIVE_ROOT:-/content/drive/MyDrive/AWPS_OD}/runs/v2_preview/init_36cls.pt   # default = train_colab's
+data: ${PROCESSED_DIR:-datasets/processed}/data_v2p.yaml
+seed: 0
+train:
+  epochs: 30
+  imgsz: 640
+  batch: 64
+  optimizer: auto
+  workers: 8
+  amp: true
+  patience: 30
+  close_mosaic: 5
+  mosaic: 1.0
+  mixup: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.5                     # as v1 (mirrored text still looks like text; keeps runs comparable)
+  flipud: 0.0

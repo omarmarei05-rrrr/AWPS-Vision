@@ -1,0 +1,702 @@
+# AWPS object detection - dataset & license registry.
+#
+# The pipeline REFUSES to process any source whose status is not `verified`
+# (pipeline/common.py::require_verified). `verified` means: license read on the source's own
+# page (URL + date + quoted license name below), use permitted for AWPS, and - for community
+# datasets (Roboflow/Kaggle) - the unaugmented version identified and samples visually audited.
+#
+# n_images / n_annotations: "stated" = as published by the source (not our count). Our own
+# counts come only from scripts (reports/harmonize_report.md, reports/dataset_stats.md).
+# All license checks below were done on 2026-09-28.
+
+sources:
+
+  # ------------------------------------------------------------------ core training sources
+  - name: coco2017
+    url: https://cocodataset.org/
+    license: "Annotations: CC BY 4.0 ('licensed under a Creative Commons Attribution 4.0 License'); images: per-image Flickr licenses, 'Use of the images must abide by the Flickr Terms of Use'"
+    license_url: https://cocodataset.org/#termsofuse   # text read from github.com/cocodataset/cocodataset.github.io dataset/termsofuse.htm (the page renders it via JS)
+    license_checked_on: 2026-09-28
+    attribution: "Lin et al., Microsoft COCO: Common Objects in Context, ECCV 2014. COCO Consortium."
+    restrictions: "Images keep their individual Flickr licenses (some CC BY-NC / NC-SA); per-image license name is stored in the manifest. Attribution required for annotations."
+    version: "2017 (train2017 118k, val2017 5k)"
+    n_images: "stated 118,287 train + 5,000 val"
+    n_annotations: "stated ~860k train instances"
+    classes_used: [person, car, bus, truck, motorcycle, bicycle, dog, cat, traffic_light, fire_hydrant, traffic_sign, bench, chair, sofa, bed, table, toilet, sink, refrigerator, microwave, tv, bottle, cup, cell_phone, laptop, bag]
+    image_resolution: "~640 px longest side"
+    environment: "indoor + outdoor, Flickr photos, mostly eye-level"
+    exhaustive_classes: "all 80 COCO categories; mapped AWPS classes exhaustive except traffic_sign (only stop sign) and table (only dining table)"
+    role: train          # train2017 -> train only (yolo26n.pt pretraining overlap); val2017 -> val/test
+    status: verified
+    notes: "yolo26n.pt was pretrained on COCO train2017, so COCO images in val/test come only from val2017. iscrowd boxes dropped; images with crowd area > 30% dropped."
+
+  - name: lvis_v1
+    url: https://www.lvisdataset.org/dataset
+    license: "Annotations: CC BY 4.0 ('The LVIS annotations along with this website are licensed under a Creative Commons Attribution 4.0 License'); images are COCO images (COCO terms)"
+    license_url: https://www.lvisdataset.org/dataset
+    license_checked_on: 2026-09-28
+    attribution: "Gupta, Dollar, Girshick. LVIS: A Dataset for Large Vocabulary Instance Segmentation, CVPR 2019."
+    restrictions: "Same image terms as COCO."
+    version: "v1.0"
+    n_images: "stated 100,170 train + 19,809 val (all COCO 2017 images)"
+    n_annotations: "stated 1,270,141 train + 244,707 val instances"
+    classes_used: [pole, barrier, trash_bin, traffic_sign]
+    image_resolution: "COCO"
+    environment: "COCO"
+    exhaustive_classes: "federated: per image, via neg_category_ids / not_exhaustive_category_ids"
+    role: train          # overlay on COCO images; COCO split decides train vs val/test
+    family: lvis_v1
+    status: verified
+    notes: "Adds pole/lamppost/telephone_pole, traffic cone, trash can/dumpster, street/stop sign boxes to COCO images, reducing missing labels on COCO. LVIS val contains COCO train2017 images: split taken from coco_url. 'streetlight' (lamp head) and 'manhole' (mostly covers) deliberately not mapped."
+
+  - name: openimages_v7
+    url: https://storage.googleapis.com/openimages/web/index.html
+    license: "Annotations: CC BY 4.0 ('The annotations are licensed by Google LLC under CC BY 4.0 license'); images: 'listed as having a CC BY 2.0 license'"
+    license_url: https://storage.googleapis.com/openimages/web/factsfigures_v7.html
+    license_checked_on: 2026-09-28
+    attribution: "Kuznetsova et al., The Open Images Dataset V4, IJCV 2020. Google LLC."
+    restrictions: "Google: 'we make no representations or warranties regarding the license status of each image and you should verify the license for each image yourself' - per-image license + OriginalURL kept in the manifest."
+    version: "V7 (boxes identical to V6)"
+    n_images: "stated 1.9M boxable images (train)"
+    n_annotations: "stated 15,851,536 boxes, 600 boxable classes"
+    classes_used: [stairs, door, pole, trash_bin, traffic_sign, traffic_light, fire_hydrant, bench, person, car, bus, truck, motorcycle, bicycle, dog, cat, chair, table, sofa, bed, toilet, sink, refrigerator, microwave, tv, bottle, cup, cell_phone, laptop, bag]
+    image_resolution: "varied, up to ~1024 px (downloaded originals may be larger)"
+    environment: "indoor + outdoor, Flickr, varied viewpoints"
+    exhaustive_classes: "NOT exhaustive; per image, classes with boxes are treated as exhaustive except merged multi-label classes"
+    role: train
+    status: verified
+    notes: "No Escalator class in the boxable set (checked oidv7-class-descriptions-boxable.csv). Download by class only via train-annotations-bbox.csv + per-image HTTPS from the public S3 bucket - never the full 561 GB. Flickr overlap with COCO possible -> cross-source pHash dedupe."
+
+  - name: objects365_v2
+    url: https://www.objects365.org/overview.html
+    license: "Annotations: CC BY 4.0 ('licensed under a Creative Commons Attribution 4.0 License'); dataset 'available for the academic purpose only'; images: Flickr Terms of Use, 'You will NOT distribute the above images.'"
+    license_url: https://www.objects365.org/download.html
+    license_checked_on: 2026-09-28
+    attribution: "Shao et al., Objects365: A Large-scale, High-quality Dataset for Object Detection, ICCV 2019."
+    restrictions: "ACADEMIC USE ONLY. No redistribution of images (processed dataset zip must stay private on Omar's Drive). Ultralytics docs claim only 'CC BY 4.0' - that covers annotations only."
+    version: "v2 (365 categories)"
+    n_images: "stated ~2M images"
+    n_annotations: "stated ~30M boxes"
+    classes_used: [pole, barrier, trash_bin, traffic_sign, traffic_light, fire_hydrant, person, car, bus, truck, motorcycle, bicycle, dog, cat, bench, chair, table, sofa, bed, toilet, sink, refrigerator, microwave, tv, bottle, cup, cell_phone, laptop, bag]
+    image_resolution: "varied"
+    environment: "indoor + outdoor, varied"
+    exhaustive_classes: "all 365 categories annotated; pole and barrier not exhaustive (sub-types missing)"
+    role: train
+    status: verified
+    notes: "Approved 2026-09-29: Omar confirmed AWPS is an academic, non-commercial graduation project (AASTMT). Trained weights inherit non-commercial terms (DECISIONS D22). Has no Stairs/Door/Escalator categories (checked Ultralytics Objects365.yaml names). Train patches are ~3.8 GB (~34k images) each; download only train_patches from config/pipeline.yaml. Also provides the yolo26*-objv1-150.pt teacher weights (Objects365-trained, verified to load with 365 classes)."
+
+  - name: rdd2022
+    url: https://github.com/sekilab/RoadDamageDetector
+    license: "GitHub README: 'Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)'; figshare record 21431547 lists 'CC BY 4.0'. The stricter CC BY-SA 4.0 is applied."
+    license_url: https://github.com/sekilab/RoadDamageDetector
+    license_checked_on: 2026-09-28
+    attribution: "Arya et al., RDD2022: A multi-national image dataset for automatic Road Damage Detection, 2022."
+    restrictions: "SHARE-ALIKE: any redistributed adaptation of these images/labels must be CC BY-SA 4.0. Attribution required."
+    version: "RDD2022 (CRDDC'2022)"
+    n_images: "stated 47,420 images, 6 countries"
+    n_annotations: "stated >55,000 damage instances (all classes)"
+    classes_used: [hole]
+    image_resolution: "600x600 to 720x720 (country dependent)"
+    environment: "outdoor road surface, VEHICLE-MOUNTED / drone viewpoint -> domain shift vs chest camera"
+    exhaustive_classes: [hole]
+    role: train
+    status: verified
+    notes: "Only D40 (pothole) is used. The per-country S3 links in the README now return HTTP 403; the official figshare mirror works: https://ndownloader.figshare.com/files/38030910 (13.26 GB single zip)."
+
+  - name: cdset
+    url: https://zenodo.org/records/8289874
+    license: "CC BY 4.0 (Zenodo record license 'cc-by-4.0')"
+    license_url: https://zenodo.org/records/8289874
+    license_checked_on: 2026-09-28
+    attribution: "CDSet: Crosswalk DataSet for Zebra Crossing Detection (Zenodo 8289874)."
+    restrictions: "Attribution."
+    version: "1.0.0"
+    n_images: "stated 3,434 (3,080 train + 354 test) + 1,770 extra test images"
+    n_annotations: "not stated"
+    classes_used: [crosswalk]
+    image_resolution: "not stated"
+    environment: "outdoor, VEHICLE-MOUNTED cameras (day, rain, night, occlusion) -> domain shift"
+    exhaustive_classes: [crosswalk]
+    role: train
+    convert_args: [--names-file, labels.txt, --group-regex, '^(\d+_\d+)_filename(\d+)', --group-bucket, "50"]
+    status: verified
+    notes: "Format checked remotely (YOLO: 3,434 images, classes crosswalk + guide_arrows; only crosswalk mapped). Visual audit of 24 samples passed (reports/audit_sources/cdset_audit_sample.jpg): real dashcam frames, tight crosswalk boxes, 1280x720 (not stretched). Frames come from 3 videos -> grouped by video + 50-frame blocks. 1.1 GB zip."
+
+  # ------------------------------------------------------------------ community sources (Roboflow Universe)
+  # License + versions read with the Roboflow API (pipeline/fetch_roboflow.py --probe-candidates,
+  # 2026-09-29, results in datasets/research/roboflow_probe.json). Project-level class counts from
+  # the API are unreliable; real counts come from reports/audit_sources/<name>.json. A source is
+  # verified only after its export was visually audited (reports/audit_sources/<name>.jpg).
+  # NOTE: almost every clean Roboflow version is pre-resized with "Stretch to 640x640"
+  # (aspect ratio distorted); `stretched` records it per source (risk, see PHASE2_APPROVAL).
+  - name: rf_autorickshaw_4gzak
+    url: https://universe.roboflow.com/dataset-car-bqtoy/auto-rickshaw-4gzak
+    roboflow: {workspace: dataset-car-bqtoy, project: auto-rickshaw-4gzak, version: 1}
+    license: "CC BY 4.0 (Roboflow API project.license)"
+    license_url: https://universe.roboflow.com/dataset-car-bqtoy/auto-rickshaw-4gzak
+    license_checked_on: 2026-09-29
+    attribution: "dataset-car-bqtoy, 'Auto-Rickshaw' dataset, Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v1 - clean (no augmentation), NOT stretched (original sizes)"
+    n_images: "stated 5,035"
+    n_annotations: "~7,570 three-wheeler boxes under 14 synonymous class names (audit count, reports/audit_sources/rf_autorickshaw_4gzak.json)"
+    classes_used: [tuk_tuk]
+    image_resolution: "original sizes (240x160 to 4000x3000)"
+    environment: "outdoor Indian streets, mostly road/pedestrian level; some CCTV and stock photos"
+    exhaustive_classes: "none (merged dataset: some rickshaws unboxed) -> pseudo-labels"
+    stretched: false
+    role: train
+    family: roboflow
+    status: verified
+    notes: "Visual audit passed with caveats (reports/audit_sources/rf_autorickshaw_4gzak*.jpg): real auto-rickshaws, boxes mostly tight; a few alamy/shutterstock-watermarked images (their CC BY status is doubtful - risk recorded), one rotated image, one wrong box. Zip paths up to 225 chars -> extract on Colab/Linux, not on Windows. COUNTRY (checked 2026-10-01): India - Bangalore/Hyderabad signs, Indian plates and Bajaj/Piaggio liveries; Egyptian toktoks differ in livery and decoration (Egypt domain gap, D36)."
+
+  - name: rf_escalator_ih3jv
+    url: https://universe.roboflow.com/escalator-ceoz1/escalator-ih3jv
+    roboflow: {workspace: escalator-ceoz1, project: escalator-ih3jv, version: 497}
+    license: "CC BY 4.0 (Roboflow API project.license; also read on the project page 2026-09-28)"
+    license_url: https://universe.roboflow.com/escalator-ceoz1/escalator-ih3jv
+    license_checked_on: 2026-09-29
+    attribution: "escalator-ceoz1, 'escalator' dataset, Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v497 - clean, Stretch to 640x640"
+    n_images: "stated 9,560 (API class counts escalator=10, object=-2: unreliable)"
+    n_annotations: "counted at audit"
+    classes_used: [escalator, stairs, door]
+    image_resolution: "640x640 stretched"
+    environment: "OVERHEAD CCTV (ceiling cameras in a mall), mirrored/rotated frames"
+    exhaustive_classes: "-"
+    stretched: true
+    role: train
+    family: roboflow
+    status: rejected
+    notes: "Rejected at visual audit (reports/audit_sources/rf_escalator_ih3jv*.jpg): top-down CCTV from a few mall cameras (never a chest-camera view); class list corrupted - 14 of 19 class names are Roboflow README lines with ~6,400 boxes on plants/floor mats; real counts escalator 7,103, person 10,640, door 3,072, stairs 11. Escalator has no other usable source -> class viability decision for Omar."
+
+  - name: rf_autorickshaw_9fpsm
+    url: https://universe.roboflow.com/autorickshaw-detection/auto-rickshaw-9fpsm
+    roboflow: {workspace: autorickshaw-detection, project: auto-rickshaw-9fpsm, version: 4}
+    license: "CC BY 4.0 (Roboflow API)"
+    license_url: https://universe.roboflow.com/autorickshaw-detection/auto-rickshaw-9fpsm
+    license_checked_on: 2026-09-29
+    attribution: "autorickshaw-detection, 'Auto-Rickshaw', Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v4 clean, Stretch to 640x640"
+    n_images: "stated 4,514"
+    n_annotations: "-"
+    classes_used: [tuk_tuk]
+    image_resolution: "640x640 stretched"
+    environment: "-"
+    exhaustive_classes: "-"
+    stretched: true
+    role: train
+    family: roboflow
+    status: unverified
+    notes: "Not used: file names show scraped stock photos (e.g. 'stock-photo-...'), doubtful CC BY; extraction also exceeds the Windows path length. rf_autorickshaw_4gzak preferred."
+
+  - name: rf_stairs_lusiz
+    url: https://universe.roboflow.com/stairs-n9kkx/stairs-lusiz
+    license: "CC BY 4.0 (Roboflow API)"
+    license_url: https://universe.roboflow.com/stairs-n9kkx/stairs-lusiz
+    license_checked_on: 2026-09-29
+    attribution: "stairs-n9kkx, 'stairs', Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v1 'clean' per API, Stretch to 640x640"
+    n_images: "4,089 (audit count)"
+    n_annotations: "5,130 stairs + 259 object (audit count)"
+    classes_used: []
+    image_resolution: "640x640 stretched"
+    environment: "mixed; many first-person views down stairs"
+    exhaustive_classes: "-"
+    stretched: true
+    role: train
+    family: roboflow
+    status: rejected
+    notes: "Rejected at visual audit (reports/audit_sources/rf_stairs_lusiz.jpg): salt-and-pepper noise, rotations and an upside-down frame baked into the source images; loose/partial boxes and a box on open water. Fallback if stairs underperforms (first-person viewpoints are valuable)."
+
+  - name: rf_crosswalk_evpav
+    url: https://universe.roboflow.com/john-gouej/crosswalk-evpav
+    license: "CC BY 4.0 (Roboflow API)"
+    license_url: https://universe.roboflow.com/john-gouej/crosswalk-evpav
+    license_checked_on: 2026-09-29
+    attribution: "john-gouej, 'crosswalk', Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v7 clean, Stretch to 640x640"
+    n_images: "3,682 (audit count)"
+    n_annotations: "4,543 crosswalk (audit count)"
+    classes_used: []
+    image_resolution: "640x640 stretched"
+    environment: "SYNTHETIC - CARLA simulator renders, vehicle viewpoint"
+    exhaustive_classes: "-"
+    stretched: true
+    role: train
+    family: roboflow
+    status: rejected
+    notes: "Rejected at visual audit: CARLA simulator renders (CARLA visible on a licence plate), not real imagery."
+
+  - name: rf_cone_traffic
+    url: https://universe.roboflow.com/battery-detection/cone-traffic-tirxp
+    license: "CC BY 4.0 (Roboflow API)"
+    license_url: https://universe.roboflow.com/battery-detection/cone-traffic-tirxp
+    license_checked_on: 2026-09-29
+    attribution: "battery-detection, 'cone traffic', Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v1 clean, Stretch to 640x640"
+    n_images: "591 (audit count)"
+    n_annotations: "788 cone + 335 traffic lights (audit count)"
+    classes_used: []
+    image_resolution: "640x640 stretched"
+    environment: "SYNTHETIC driving-simulator scenes"
+    exhaustive_classes: "-"
+    stretched: true
+    role: train
+    family: roboflow
+    status: rejected
+    notes: "Rejected at visual audit: simulator renders."
+
+  - name: rf_barrier_utem
+    url: https://universe.roboflow.com/utem/barrier-qj7tx
+    license: "CC BY 4.0 (Roboflow API)"
+    license_url: https://universe.roboflow.com/utem/barrier-qj7tx
+    license_checked_on: 2026-09-29
+    attribution: "utem, 'barrier', Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v2 clean, Stretch to 416x416"
+    n_images: "754 (audit count)"
+    n_annotations: "1,365 class '0' + 101 Barrier (audit count)"
+    classes_used: []
+    image_resolution: "416x416 stretched"
+    environment: "product catalogue photos"
+    exhaustive_classes: "-"
+    stretched: true
+    role: train
+    family: roboflow
+    status: rejected
+    notes: "Rejected at visual audit: product/catalogue shots with Alibaba/Shutterstock/dreamstime watermarks (license doubtful), studio backgrounds, many rotated 90 degrees; unclear class '0'."
+
+  - name: rf_street_vendors
+    url: https://universe.roboflow.com/public-2mrlb/street-vendors
+    roboflow: {workspace: public-2mrlb, project: street-vendors, version: 2}
+    license: "CC BY 4.0 (Roboflow API)"
+    license_url: https://universe.roboflow.com/public-2mrlb/street-vendors
+    license_checked_on: 2026-09-29
+    attribution: "public-2mrlb, 'street vendors', Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v2 clean, Stretch to 640x640"
+    n_images: "495 (audit count)"
+    n_annotations: "729 street-vendor (audit count)"
+    classes_used: [street_cart]
+    image_resolution: "640x640 stretched"
+    environment: "outdoor, Korean streets/sidewalks, pedestrian and news-photo viewpoints"
+    exhaustive_classes: [street_cart]
+    stretched: true
+    role: train
+    family: roboflow
+    status: rejected
+    notes: "Rejected 2026-10-01: street_cart dropped from v1 by Omar (DECISIONS D32). Label mixes carts with tents, stalls and pickups."
+
+  # ------------------------------------------------------------------ T2 domain-shift sources
+  # Every image of these sources is HELD OUT: never train, never val. split.py removes any T2
+  # image that near-duplicates a non-T2 image; validate.py --pretrain-ref removes T2 images that
+  # match COCO train2017. Metrics are reported per sub-source and per t2_group, class-masked to
+  # the classes each sub-source labels (evaluation/class_masked_eval.py).
+  - name: hf_sidewalk_semantic
+    url: https://huggingface.co/datasets/segments/sidewalk-semantic
+    license: "CC BY-NC 4.0 (Hugging Face dataset metadata: cardData.license 'cc-by-nc-4.0', tag 'license:cc-by-nc-4.0')"
+    license_url: https://huggingface.co/datasets/segments/sidewalk-semantic
+    license_checked_on: 2026-09-29
+    attribution: "Segments.ai, 'sidewalk-semantic' dataset, Hugging Face (segments/sidewalk-semantic)."
+    restrictions: "NON-COMMERCIAL; gated (log in + accept conditions); use only as held-out test."
+    version: "revision 9c33630210cfdc58ab3680f425d44b79c4d03c53 (pinned in fetch_hf_sidewalk.py)"
+    n_images: "stated 1K<n<10K (HF size category)"
+    n_annotations: "semantic masks -> boxes by connected components (convert_hf_sidewalk.py)"
+    classes_used: [person, car, truck, bus, motorcycle, bicycle, pole, traffic_sign, traffic_light, crosswalk, stairs, door]
+    image_resolution: "to be recorded at download"
+    environment: "outdoor sidewalks; camera height/viewpoint to be confirmed from the audit grid"
+    exhaustive_classes: "all mapped classes (dense semantic labels); instances may merge"
+    role: T2_domain_shift
+    t2_group: street
+    status: verified
+    notes: "License verified from HF metadata (card text itself is behind the gate). Needs HF_TOKEN (ACTION REQUIRED). Label names in class_mapping/hf_sidewalk_semantic.yaml are checked against id2label.json at conversion; the build's audit grid (reports/audit/hf_sidewalk_semantic.jpg) must be reviewed for viewpoint BEFORE any T2 evaluation."
+
+  - name: rf_t2_aid_for_the_blind
+    url: https://universe.roboflow.com/kartezyencorp/aid-for-the-blind
+    roboflow: {workspace: kartezyencorp, project: aid-for-the-blind, version: 6}
+    license: "CC BY 4.0 (Roboflow API project.license)"
+    license_url: https://universe.roboflow.com/kartezyencorp/aid-for-the-blind
+    license_checked_on: 2026-09-29
+    attribution: "KartezyenCorp, 'Aid for the Blind', Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v6 - clean, Stretch to 640x640. The project lists 693 images but every version above 169 images has baked-in augmentation (flip, 90-degree rotation, blur, grayscale)."
+    n_images: "169 (audit count)"
+    n_annotations: "Car 326, Person 212, Pedestrian Crossing 156, Green PTL 66, Red PTL 46 (audit count)"
+    classes_used: [car, person, crosswalk, traffic_light]
+    image_resolution: "640x640 stretched"
+    environment: "outdoor street crossings (Shanghai), pedestrian eye level - audit OK"
+    exhaustive_classes: [car, person, crosswalk, traffic_light]
+    stretched: true
+    role: T2_domain_shift
+    t2_group: crossing
+    family: roboflow
+    status: verified
+    notes: "Visual audit passed (reports/audit_sources/rf_t2_aid_for_the_blind.jpg): pedestrian viewpoint at crossings, boxes reasonable. Contains burst-like near-identical frames (fine for a test set)."
+
+  - name: rf_t2_obstacles_for_blind
+    url: https://universe.roboflow.com/obstacles-for-blind-zjnnn/obstacles-for-blind
+    roboflow: {workspace: obstacles-for-blind-zjnnn, project: obstacles-for-blind, version: 5}
+    license: "CC BY 4.0 (Roboflow API project.license)"
+    license_url: https://universe.roboflow.com/obstacles-for-blind-zjnnn/obstacles-for-blind
+    license_checked_on: 2026-09-29
+    attribution: "Obstacles for blind, Roboflow Universe."
+    restrictions: "Attribution (but see notes)."
+    version: "v5 - clean, Stretch to 640x640"
+    n_images: "725 (audit count)"
+    n_annotations: "~70 free-text classes (person 543, chair 276, door 215, ...)"
+    classes_used: []
+    image_resolution: "640x640 stretched"
+    environment: "web/stock photos: animals, product close-ups, interiors - NOT a pedestrian camera"
+    exhaustive_classes: "-"
+    stretched: true
+    role: T2_domain_shift
+    t2_group: indoor
+    family: roboflow
+    status: rejected
+    notes: "Rejected 2026-10-01 (Omar, D34): web/stock photos, not a pedestrian camera; iStock watermarks."
+
+  - name: rf_t2_sod
+    url: https://universe.roboflow.com/lamao/sod-enect
+    roboflow: {workspace: lamao, project: sod-enect, version: 1}
+    license: "CC BY 4.0 (Roboflow API project.license)"
+    license_url: https://universe.roboflow.com/lamao/sod-enect
+    license_checked_on: 2026-09-29
+    attribution: "SOD-v2 sidewalk obstacle dataset (TinyML sidewalk obstacle detection, Multimedia Tools and Applications 2024), Roboflow Universe lamao/sod-enect."
+    restrictions: "Attribution."
+    version: "v1 - clean, Stretch to 640x640 (v2 is augmented)"
+    n_images: "stated 10,000"
+    n_annotations: "counted at audit"
+    classes_used: "decided at audit"
+    image_resolution: "640x640 stretched"
+    environment: "mixed web photos; many are recognisable COCO images; few sidewalk-specific shots"
+    exhaustive_classes: "-"
+    stretched: true
+    role: T2_domain_shift
+    t2_group: street
+    family: roboflow
+    status: rejected
+    notes: "Rejected 2026-10-01 (Omar, D34): largely COCO-style web photos, not a pedestrian camera."
+
+  - name: rf_t2_obstacle_detection
+    url: https://universe.roboflow.com/visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf
+    roboflow: {workspace: visually-impaired-obstacle-detection-uxdze, project: obstacle-detection-yeuzf, version: 11}
+    license: "CC BY 4.0 (Roboflow API project.license)"
+    license_url: https://universe.roboflow.com/visually-impaired-obstacle-detection-uxdze/obstacle-detection-yeuzf
+    license_checked_on: 2026-09-29
+    attribution: "visually-impaired-obstacle-detection, 'Obstacle detection', Roboflow Universe."
+    restrictions: "Attribution."
+    version: "v11 - clean, NOT stretched"
+    n_images: "stated 9,183"
+    n_annotations: "Car 4,383, Tree 2,732, Person 2,661, Dog 1,877, Traffic signs 1,591, Electric pole 1,581, Bus 1,486, Motorcycle 1,479, Bicycle 1,466, Uncovered manhole 1,006 (audit count, 9,183 images)"
+    classes_used: []
+    image_resolution: "original, mixed (500x334 to 4032x3024)"
+    environment: "web/stock/product photos (white-background products, portraits, catalogue grids) - NOT a pedestrian camera"
+    exhaustive_classes: "-"
+    stretched: false
+    role: T2_domain_shift
+    t2_group: street
+    family: roboflow
+    status: rejected
+    notes: "Rejected 2026-10-01 (Omar, D34): web/stock/product photos. NOTE for v2: 1,006 'Uncovered manhole' boxes (only open-manhole data found)."
+
+  - name: rf_t2_pedestrian_obstacle_detection
+    url: https://universe.roboflow.com/thesis-test-dataset/pedestrian-obstacle-detection
+    license: "CC BY 4.0 (Roboflow API)"
+    license_url: https://universe.roboflow.com/thesis-test-dataset/pedestrian-obstacle-detection
+    license_checked_on: 2026-09-29
+    attribution: "-"
+    restrictions: "-"
+    version: "all 4 versions augmented"
+    n_images: "stated 3,399"
+    n_annotations: "-"
+    classes_used: []
+    image_resolution: "-"
+    environment: "-"
+    exhaustive_classes: "-"
+    role: T2_domain_shift
+    status: rejected
+    notes: "Rejected: no unaugmented version exists (every version has grayscale/brightness/exposure/flip augmentation baked in)."
+
+  # ------------------------------------------------------------------ other T2 candidates
+  - name: vidvip
+    url: https://github.com/TetsuakiBaba/VIDVIP
+    license: "Dataset terms: non-commercial research use only ('VIDVIPデータセットは非営利且つ、研究用途のみに利用できます'); no redistribution; no modification of the dataset; citation required. Trained models: CC BY-NC-ND 4.0."
+    license_url: https://tetsuakibaba.jp/project/vidvip/terms_of_use.html
+    license_checked_on: 2026-09-28
+    attribution: "T. Baba, VIDVIP: Dataset for Object Detection During Sidewalk Travel, J. Robot. Mechatron., Vol.33, No.5, pp.1135-1143, 2021."
+    restrictions: "RESEARCH ONLY, NON-COMMERCIAL, NO REDISTRIBUTION, NO MODIFICATION (we only re-map labels in memory for evaluation; files stay unmodified in DATA_CACHE). Access by application form."
+    version: "VIDVIPo (object detection), 39-class TMU labels"
+    n_images: "stated 32,036 images / 538,747 instances (as of 2021-05-01)"
+    n_annotations: "stated 538,747"
+    classes_used: [person, bicycle, car, motorcycle, bus, truck, traffic_light, crosswalk, stairs, door, pole, barrier]
+    image_resolution: "720-1080 px"
+    environment: "outdoor sidewalks + stations in Japanese cities, PEDESTRIAN eye-level viewpoint (smartphone)"
+    exhaustive_classes: "its 39 classes"
+    role: T2_domain_shift
+    status: unverified
+    notes: "OPTIONAL T2-extra (Omar, 2026-09-29): added only if approval arrives before the final evaluation. BLOCKED on: (1) Omar confirming academic non-commercial use, (2) Omar submitting the application form https://forms.gle/mDZPquNswKEwhv3w8 and receiving the download link."
+
+  - name: mapillary_vistas
+    url: https://www.mapillary.com/dataset/vistas
+    license: "CC BY-NC-SA 4.0 (research use; per search results - the official page renders via JS and must be re-read in a browser before use)"
+    license_url: https://www.mapillary.com/dataset/vistas
+    license_checked_on: 2026-09-28
+    attribution: "Neuhold et al., The Mapillary Vistas Dataset for Semantic Understanding of Street Scenes, ICCV 2017."
+    restrictions: "NON-COMMERCIAL, SHARE-ALIKE; registration required."
+    version: "v2.0"
+    n_images: "stated 25,000"
+    n_annotations: "panoptic masks (boxes derived from instance masks)"
+    classes_used: "to be defined if selected"
+    image_resolution: "high (>= 1920 px)"
+    environment: "street-level, mixed vehicle/pedestrian viewpoints, worldwide"
+    exhaustive_classes: "all Vistas classes (dense annotation)"
+    role: T2_domain_shift
+    status: unverified
+    notes: "Fallback T2 if VIDVIP access is not granted. Masks -> boxes conversion needed."
+
+  - name: ieee_dataport_vi_obstacles
+    url: https://ieee-dataport.org/documents/image-dataset-comprising-objects-and-obstacles-outdoor-mobility-people-visual-impairment
+    license: "not shown on the page"
+    license_url: https://ieee-dataport.org/documents/image-dataset-comprising-objects-and-obstacles-outdoor-mobility-people-visual-impairment
+    license_checked_on: 2026-09-28
+    attribution: "W. Khan, Liverpool John Moores University, DOI 10.21227/sm6r-nb95"
+    restrictions: "IEEE DataPort subscription required"
+    version: "-"
+    n_images: "stated 41,411 (3.43 GB)"
+    n_annotations: "VOC boxes, 8 classes"
+    classes_used: []
+    image_resolution: "-"
+    environment: "rendered 3D scans + Google Images - not a pedestrian camera viewpoint"
+    exhaustive_classes: "-"
+    role: T2_domain_shift
+    status: rejected
+    notes: "Rejected: no license stated, paywalled, and images are 3D-scan renders / web images rather than pedestrian-viewpoint footage."
+
+  - name: kaggle_zebra_crossing_datacluster
+    url: https://www.kaggle.com/datasets/dataclusterlabs/zebra-crossing
+    license: "CC0: Public Domain (Kaggle metadata)"
+    license_url: https://www.kaggle.com/datasets/dataclusterlabs/zebra-crossing
+    license_checked_on: 2026-09-28
+    attribution: "DataCluster Labs"
+    restrictions: "-"
+    version: "-"
+    n_images: "description claims 3,000+ but refers to 'excavator vehicles' (copy-paste) and a paid full version"
+    n_annotations: "-"
+    classes_used: []
+    image_resolution: "-"
+    environment: "-"
+    exhaustive_classes: "-"
+    role: train
+    status: rejected
+    notes: "Rejected: inconsistent description; appears to be a free sample of a commercial dataset."
+
+  - name: kaggle_road_manholes
+    url: https://www.kaggle.com/datasets/lorenzoarcioni/road-damage-dataset-potholes-cracks-and-manholes
+    license: "MIT (Kaggle metadata)"
+    license_url: https://www.kaggle.com/datasets/lorenzoarcioni/road-damage-dataset-potholes-cracks-and-manholes
+    license_checked_on: 2026-09-28
+    attribution: "Lorenzo Arcioni"
+    restrictions: "-"
+    version: "-"
+    n_images: "stated 2,009 (640x360)"
+    n_annotations: "YOLO, classes pothole / crack / manhole"
+    classes_used: [hole]
+    image_resolution: "640x360"
+    environment: "outdoor road, vehicle-mounted GoPro + smartphone (Rome)"
+    exhaustive_classes: [hole]
+    role: train
+    status: unverified
+    notes: "Possible extra pothole source (class 0 only). Its 'manhole' class = covers, NOT open manholes -> dropped. Low priority; RDD2022 covers potholes."
+
+  - name: rf_t2_egypt_cairo
+    url: https://universe.roboflow.com/ahmed-haytham/cairo-car-v3
+    roboflow: {workspace: ahmed-haytham, project: cairo-car-v3, version: 5, unstretch: true}
+    license: "CC BY 4.0 (Roboflow API project.license, 2026-10-01). Frames come from YouTube driving video(s) (Kaggle 'Egypt Cars' by the same author says so): the uploader may not own the video - licence doubt, see notes"
+    license_url: https://universe.roboflow.com/ahmed-haytham/cairo-car-v3
+    license_checked_on: 2026-10-01
+    attribution: "Ahmed Haytham, 'Cairo Car v3', Roboflow Universe (also Kaggle 'Egypt Cars')."
+    restrictions: "Attribution. Evaluation only (never trained on, never redistributed) because of the YouTube-origin doubt."
+    version: "v5 - the only clean version with all 598 images; preprocessing = Stretch to 600x600 only (no crop/tile), so fetch_roboflow restores the 1280x720 originals through the API (roboflow.unstretch) and the normalized boxes stay valid"
+    n_images: "598 in v5 (601 uploaded; API search, 2026-10-01)"
+    n_annotations: "API (unreliable): car 2,013, person 1,140, motorbike 77; 24-image sample: car 68, person 29, motorbike 1"
+    classes_used: [car, person, motorcycle]
+    image_resolution: "1280x720 originals (export is stretched 600x600)"
+    environment: "Cairo downtown streets, one in-car (windshield) driving video, daylight; Egyptian plates, Arabic signs - checked on a 24-image grid 2026-10-01"
+    exhaustive_classes: [car, person, motorcycle]
+    stretched: false
+    role: T2_domain_shift
+    t2_group: egypt
+    family: roboflow
+    convert_args: [--group-regex, '^(cairo)_frame(\d+)', --group-bucket, "300"]
+    status: verified
+    notes: "T2-egypt (DECISIONS D35). Single video -> frames grouped in blocks of 300 frame numbers (~30 frames) and the bootstrap CI resamples groups. Viewpoint: car interior at ~1.2 m, closer to a chest camera than the overpass/CCTV candidates. Exhaustiveness of car/person/motorcycle is ASSUMED and checked by the human review pack (missing-box rate). Too small (one video) to split between train and T2. Omar may veto because of the YouTube-origin licence doubt."
+
+  - name: rf_egypt_vehicle_annotation
+    url: https://universe.roboflow.com/graduation-project-cvgcw/vechicle-annotation
+    roboflow: {workspace: graduation-project-cvgcw, project: vechicle-annotation}
+    license: "CC BY 4.0 (Roboflow API project.license)"
+    license_url: https://universe.roboflow.com/graduation-project-cvgcw/vechicle-annotation
+    license_checked_on: 2026-10-01
+    attribution: "graduation project, 'vechicle annotation', Roboflow Universe."
+    restrictions: "Attribution."
+    version: "none usable: v4-v8 all have baked-in augmentation (+ contrast stretching, static crop in v5-v8); v2 is clean but has 6 images"
+    n_images: "5,611 uploaded (API search); API class counts (unreliable): toktok 906, microbus 688, small truck 747, car 963, truck 942, motorcycle 492, bus 203, suzuki 140"
+    n_annotations: "not counted (no clean version)"
+    classes_used: []
+    image_resolution: "mixed 1920x1080 / 3840x2160 / 2448x2448"
+    environment: "Egypt (Arabic signs, Egyptian toktoks and microbuses) BUT mostly an overpass/bridge camera at night, plus rotated phone photos and Indian 'DataCluster Auto' images mixed in"
+    exhaustive_classes: "-"
+    stretched: true
+    role: train
+    family: roboflow
+    status: unverified
+    notes: "Only real EGYPTIAN toktok source found (D36). Blocked: no clean version, mixed viewpoints, foreign images mixed in. Path for v2: Omar forks the project into his Roboflow workspace, deletes the non-Egyptian/overhead images and generates a version with no augmentation and no resize; then audit again."
+
+
+  # ------------------------------------------------------------------ v2-preview sources (D56, 2026-10-11)
+  - name: rf_egp_currency
+    url: https://universe.roboflow.com/custom-yolov8-ihpb2/new-egyptian-currency
+    license: "CC BY 4.0 (Roboflow API project metadata)"
+    license_url: https://universe.roboflow.com/custom-yolov8-ihpb2/new-egyptian-currency
+    license_checked_on: 2026-10-11
+    attribution: "custom-yolov8-ihpb2, new-egyptian-currency (Roboflow Universe), CC BY 4.0"
+    restrictions: "Attribution. COMPOSITES: notes pasted on photos of unknown origin (often COCO-like) - background-level duplicate check vs all our splits (tools/currency_bg_check.py)."
+    version: "v1 (only clean version, Stretch-to-640 undone with the uploaded originals 1000x700 / 256x256)"
+    n_images: "stated 6,044 source images; v1 export 5,735 (train 4,024 / valid 1,137 / test 574)"
+    classes_used: [banknote]
+    exhaustive_classes: "banknote; v1 classes B2-filled with Baseline A on train; text not exhaustive"
+    role: train          # RF train -> train, RF valid -> val, RF test -> test_banknote_comp (D56)
+    n_annotations: "v1 export: 5,735 boxes/polygons, one note per image (our count)"
+    image_resolution: "originals 1000x700 (photos) / 256x256 (generated)"
+    environment: "composites: Egyptian notes pasted on photos (mostly COCO-like scenes)"
+    status: verified
+    notes: "14 classes = {5,10,20,50,100,200} EGP x front/back + 2 generated polymer-note classes; no coins (D56). Omar: worked in real-life tests in the earlier currency project."
+
+  - name: rf_banknote_real
+    url: "https://universe.roboflow.com/shahd-ecgvq/egyptian-banknote00-ykioa (v2), https://universe.roboflow.com/shahd-ecgvq/moneyyyyyyy (v1)"
+    license: "CC BY 4.0 (Roboflow API project metadata)"
+    license_checked_on: 2026-10-11
+    attribution: "shahd-ecgvq, egyptian-banknote00 and moneyyyyyyy (Roboflow Universe), CC BY 4.0"
+    restrictions: "Attribution. EVALUATION ONLY (locked test_banknote)."
+    version: "valid+test splits only (Roboflow does not augment them), originals via API, long side <= 1280"
+    classes_used: [banknote]
+    exhaustive_classes: "banknote"
+    role: eval_only      # locked test_banknote, never train (D56)
+    license_url: "https://universe.roboflow.com/shahd-ecgvq"
+    n_images: "stated 2,680 (ykioa) + 932 (moneyyyyyyy); used 535 (our count)"
+    n_annotations: "548 boxes in the locked test (our count)"
+    image_resolution: "phone photos, long side <= 1280 after re-encode"
+    environment: "real photos of Egyptian notes, close range, hand-held or on surfaces"
+    status: verified
+    notes: "Real phone photos, mostly close-ups of single notes on plain surfaces / in hand. Real-photo filter + dedupe in tools/banknote_test.py. Rejected candidates: customyolo/egypt-banknote-b3jlr (composites), shahd-ecgvq/banknote-8nh4c-d8ctj (boxes on value digits). Kaggle sets: licence 'Unknown' -> not used."
+
+  - name: evarest_det
+    url: https://github.com/HGamal11/EvArEST-dataset-for-Arabic-scene-text
+    license: "BSD-3-Clause"
+    license_checked_on: 2026-09-26
+    attribution: "Hassan, Abdelaziz, Saleh, EvArEST, IEEE Access 2021"
+    restrictions: "Det_train only; Det_test / OCR_Module test_realworld are never-train (OCR rule)."
+    version: "Det_train 377 photos (Drive MyDrive/AWPS_OCR/detection_evarest.tar)"
+    classes_used: [text]
+    exhaustive_classes: "text (word quads -> blocks); v1 classes B2-filled with Baseline A on train"
+    role: train          # 302 train, 75 -> locked test_text (D56)
+    license_url: https://github.com/HGamal11/EvArEST-dataset-for-Arabic-scene-text
+    n_images: "377 (Det_train)"
+    n_annotations: "5,687 word quads -> 1,046 blocks (our count)"
+    image_resolution: "phone photos up to ~4000 px, re-encoded long side <= 1280"
+    environment: "Egyptian everyday scenes, Arabic + English text"
+    notes: "Det_test / test_realworld never-train (OCR rule)."
+    status: verified
+
+  - name: cocotext_v2
+    url: https://vision.cornell.edu/se3/coco-text-2/
+    license: "Annotations CC BY 4.0 (SE(3) group, Cornell Tech); images = COCO"
+    license_checked_on: 2026-10-11
+    attribution: "Veit et al., COCO-Text, 2016; COCO-Text v2"
+    restrictions: "Overlay on our COCO train images only (D56)."
+    version: "cocotext.v2.zip (GitHub bgshih/cocotext release dl), sha256 1444893c...7fb1"
+    n_images: "stated 53,686 images (COCO 2014 train)"
+    n_annotations: "201,126 words (80,844 legible) -> 41,658 blocks on 16,967 images (our count)"
+    classes_used: [text]
+    exhaustive_classes: "text on every COCO-Text image of our train split (blocks with >= 1 legible word)"
+    role: train          # overlay on 8,879 train images; 1,001 held out -> locked test_text (D56)
+    license_url: https://vision.cornell.edu/se3/coco-text-2/
+    image_resolution: "COCO, ~640 px longest side"
+    environment: "COCO scenes"
+    notes: "Blocks: pipeline/text_blocks.py; only blocks with >= 1 legible word."
+    status: verified
+
+  # ------------------------------------------------------------------ M2/M3 relation / verb / pose sources (D81, 2026-10-16)
+  - name: visual_genome_1_4
+    url: https://homes.cs.washington.edu/~ranjay/visualgenome/api.html
+    license: "CC BY 4.0 ('Visual Genome by Ranjay Krishna is licensed under a Creative Commons Attribution 4.0 International License.')"
+    license_url: https://homes.cs.washington.edu/~ranjay/visualgenome/about.html
+    license_checked_on: 2026-10-16
+    attribution: "Krishna et al., Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations, IJCV 2017."
+    restrictions: "Images keep their source licences (COCO / YFCC100M Flickr). AWPS uses the ANNOTATIONS only (no VG pixels downloaded)."
+    version: "1.4 objects/relationships/synsets (+ 1.2 image_data, attributes)"
+    n_images: "stated 108,077"
+    role: train (M2 relations); dev only via the gold set
+    status: verified
+    notes: "Files in C:/AWPS_cache/m2m3/raw/vg/. G0: 2,531 images removed (coco_id + flickr_id vs val/locked)."
+
+  - name: openimages_v6_vrd
+    url: https://storage.googleapis.com/openimages/web/factsfigures_v7.html
+    license: "Annotations: 'The annotations are licensed by Google LLC under CC BY 4.0 license.' Images: 'The images are listed as having a CC BY 2.0 license.'"
+    license_url: https://storage.googleapis.com/openimages/web/factsfigures_v7.html
+    license_checked_on: 2026-10-16
+    attribution: "Kuznetsova et al., The Open Images Dataset V4, IJCV 2020."
+    restrictions: "Same as openimages_v7 (existing entry)."
+    version: "V6 visual relationships (train 3,174,291 / val 27,243 / test 82,746 relationship annotations, stated)"
+    role: train (M2), 30,000 train images selected (both ends in our 47 classes, non-'at' relations first)
+    status: verified
+    notes: "csv in C:/AWPS_cache/m2m3/raw/oi_vrd/, images D:/AWPS_data/m2m3/oi_rel/images/. G0: 71 ImageID + 18 pHash removed."
+
+  - name: hico_det
+    url: https://websites.umich.edu/~ywchao/hico/   # Cloudflare browser check on 2026-10-16, page not readable
+    license: "ACADEMIC, NON-COMMERCIAL RESEARCH USE ONLY (Omar's rule, 2026-10-16). No licence text in the tar README; the authors' page could not be read on 2026-10-16."
+    license_url: https://websites.umich.edu/~ywchao/hico/
+    license_checked_on: 2026-10-16
+    attribution: "Chao et al., Learning to Detect Human-Object Interactions, WACV 2018."
+    restrictions: "Academic, non-commercial only. No redistribution of images. Re-check the authors' page in a normal browser when possible and quote it here."
+    version: "hico_20160224_det.tar.gz (7,969,262,057 B, sha256 2d1221824e3572a789fb42ed8cacb70aad9a9c1033a8a03d190f6311c212cb6f, from C:/AWPS_cache/m2m3/logs/downloads.tsv)"
+    n_images: "38,118 train + 9,658 test (counted after extraction)"
+    role: train (M3 train split) + test (M3, class-masked)
+    status: verified   # restricted use, see restrictions (this registry has no 'restricted' status); D81
+    notes: "Downloaded from the authors' Google Drive mirror (id 1A1AOgIucGOkprASRBMxAPNTrXlmadYXE). D:/AWPS_data/m2m3/hico_det/. G0: 154 pHash removed (130 train, 24 test)."
+
+  - name: v_coco
+    url: https://github.com/s-gupta/v-coco
+    license: "Repo: MIT License. Annotations built on COCO 2014 (COCO terms: annotations CC BY 4.0, images Flickr terms)."
+    license_url: https://github.com/s-gupta/v-coco/blob/master/LICENSE
+    license_checked_on: 2026-10-16
+    attribution: "Gupta & Malik, Visual Semantic Role Labeling, arXiv 1505.04474."
+    restrictions: "COCO image terms."
+    version: "master zip 2026-10-16; instances_vcoco_all_2014.json built locally from annotations_trainval2014.zip (vcoco_prep.py, same selection as script_pick_annotations.py)"
+    n_images: "10,346 (train 2,533 / val 2,867 / test 4,946)"
+    role: train + test (M3)
+    status: verified
+    notes: "C:/AWPS_cache/m2m3/raw/vcoco/, missing images D:/AWPS_data/m2m3/coco_extra/. G0: 601 COCO id (never downloaded) + 37 pHash removed."
+
+  - name: coco_wholebody_val
+    url: https://github.com/jin-s13/COCO-WholeBody
+    license: "'COCO-WholeBody dataset is ONLY for research and non-commercial use. The annotations of COCO-WholeBody dataset belong to SenseTime Research, and are licensed under a Creative Commons Attribution 4.0 License.' (the link points to CC BY-NC 4.0)"
+    license_url: https://github.com/jin-s13/COCO-WholeBody
+    license_checked_on: 2026-10-16
+    attribution: "Jin et al., Whole-Body Human Pose Estimation in the Wild, ECCV 2020."
+    restrictions: "Research / non-commercial only. EVAL ONLY in AWPS (pose accuracy), never trained on."
+    version: "coco_wholebody_val_v1.0.json (132,970,317 B)"
+    role: eval (pose candidates), 2,607 images not in T1
+    status: verified
+
+  - name: psg
+    url: https://github.com/Jingkang50/OpenPSG
+    license: "Code: MIT. Dataset: NO licence line found (2026-10-16)."
+    license_checked_on: 2026-10-16
+    status: rejected   # excluded by Omar decision 2 (2026-10-16), D81; no dataset licence line; this registry has no 'excluded' status

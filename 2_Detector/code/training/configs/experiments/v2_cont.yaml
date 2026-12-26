@@ -1,0 +1,32 @@
+# v2_cont (D68, approved by Omar 2026-10-14): continue detector v2 from v2_check best.pt, 25 epochs,
+# same data, imgsz 640, Colab L4. Fresh LR schedule for continued fine-tuning: MuSGD (what v2_check's
+# optimizer=auto picked), lr0 0.002 (v2_check 0.01), linear decay to lr0*lrf, short warmup without a
+# bias-LR spike. Same augmentation as v2_check. Init sha256 05529c91b21c6687... (checked in cell C7).
+run_id: v2_cont
+model: ${DRIVE_ROOT:-/content/drive/MyDrive/AWPS_OD}/runs/v2_check/weights/best.pt
+data: ${PROCESSED_DIR:-datasets/processed}/data_v2.yaml
+seed: 0
+train:
+  epochs: 25
+  imgsz: 640
+  batch: 64
+  optimizer: MuSGD
+  lr0: 0.002
+  lrf: 0.05
+  momentum: 0.9
+  warmup_epochs: 0.5
+  warmup_bias_lr: 0.002
+  workers: 8
+  amp: true
+  patience: 25
+  close_mosaic: 5
+  mosaic: 1.0
+  mixup: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.5                     # as v1 / v2_preview / v2_check
+  flipud: 0.0

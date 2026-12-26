@@ -1,0 +1,11 @@
+# RDD2022 road damage labels -> AWPS class. Only potholes are used.
+# D00/D10/D20 = cracks (not an obstacle class). Japan subset extras (D43 crosswalk blur,
+# D44 white-line blur, D50 manhole COVER) are dropped: a closed manhole cover is not a hole.
+source: rdd2022
+match: exact
+exhaustive_policy: fixed
+exhaustive_classes: [hole]
+never_exhaustive: []
+
+map:
+  D40: hole

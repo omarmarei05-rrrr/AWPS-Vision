@@ -1,0 +1,8 @@
+# AWPS v2-preview taxonomy (D56): the 34 v1 classes unchanged (D11: never renumber) + 2 trigger
+# classes. Used only for the v2_preview data build and run; config/classes.yaml (v1) is untouched.
+# The deployed program reads class names from models/detector/classes.yaml (D55).
+version: 2p
+base: config/classes.yaml          # ids 0-33 = v1, same names and order
+added:
+  - {id: 34, name: banknote, tier: C, description: "paper banknote (presence only; value reading = currency model, D55)"}
+  - {id: 35, name: text,     tier: C, description: "block of text (paragraph/line group); trigger for OCR (D55); block rule pipeline/text_blocks.py"}

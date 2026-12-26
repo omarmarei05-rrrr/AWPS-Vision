@@ -1,0 +1,7 @@
+# Python 3.10 - 3.13, Windows. OCR on the processor; for the NVIDIA version of Paddle see README.md.
+ultralytics==8.4.254
+opencv-python
+paddlepaddle==3.2.2
+paddleocr==3.7.0
+piper-tts==1.9.2
+pytest

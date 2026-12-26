@@ -1,0 +1,27 @@
+# dataset-car-bqtoy/auto-rickshaw-4gzak v1 (clean, not stretched). A merge of several rickshaw
+# datasets: many synonymous class names. Audit 2026-09-29 (reports/audit_sources/
+# rf_autorickshaw_4gzak_classes.jpg): '0', '4', 'Rickshaw', 'rickshaw', 'e-rickshaw',
+# 'three-wheelers' are all motorised three-wheelers -> tuk_tuk.
+# NOT exhaustive: some images show several rickshaws with only one box -> pseudo-labels
+# (YOLOE "auto rickshaw") fill the rest.
+source: rf_autorickshaw_4gzak
+match: exact
+exhaustive_policy: none
+never_exhaustive: []
+
+map:
+  "0": tuk_tuk
+  "4": tuk_tuk
+  Auto: tuk_tuk
+  Auto Rickshaw: tuk_tuk
+  Rickshaw: tuk_tuk
+  auto: tuk_tuk
+  auto-rickshaw: tuk_tuk
+  rickshaw: tuk_tuk
+  three-wheelers: tuk_tuk
+  tuk-tuk: tuk_tuk
+  e-rickshaw: tuk_tuk
+  cargo-transport-rickshaw: tuk_tuk
+  transport-rickshaw: tuk_tuk
+  tempo: tuk_tuk
+# Dropped: Number Plate, plate (not AWPS), motorcycle / lorry (1 box each), '1', '3' (3 boxes, unknown).

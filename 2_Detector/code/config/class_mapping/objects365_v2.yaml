@@ -1,0 +1,61 @@
+# Objects365 v2 category name -> AWPS class (case-insensitive match: the json and the
+# Ultralytics yaml spell some names differently, e.g. "Trash bin Can" / "trash bin/can").
+# Objects365 is exhaustively annotated for its 365 categories, so mapped classes are exhaustive
+# EXCEPT merges where Objects365 lacks a sub-type: pole (street lights only, no bollards /
+# sign poles), barrier (traffic cones only, no barricades).
+source: objects365_v2
+match: casefold
+exhaustive_policy: fixed
+exhaustive_classes: [person, car, bus, truck, motorcycle, bicycle, dog, cat, traffic_light,
+                     traffic_sign, bench, chair, table, sofa, bed, trash_bin, fire_hydrant,
+                     toilet, sink, refrigerator, microwave, tv, bottle, cup, cell_phone, laptop,
+                     bag]
+never_exhaustive: [pole, barrier]
+
+map:
+  person: person
+  car: car
+  suv: car
+  van: car
+  sports car: car
+  bus: bus
+  truck: truck
+  pickup truck: truck
+  heavy truck: truck
+  fire truck: truck
+  motorcycle: motorcycle
+  bicycle: bicycle
+  dog: dog
+  cat: cat
+  street lights: pole
+  traffic cone: barrier
+  traffic light: traffic_light
+  traffic sign: traffic_sign
+  stop sign: traffic_sign
+  speed limit sign: traffic_sign
+  crosswalk sign: traffic_sign
+  bench: bench
+  chair: chair
+  desk: table
+  dining table: table
+  coffee table: table
+  couch: sofa
+  bed: bed
+  trash bin can: trash_bin
+  trash bin/can: trash_bin
+  fire hydrant: fire_hydrant
+  toilet: toilet
+  sink: sink
+  refrigerator: refrigerator
+  microwave: microwave
+  monitor/tv: tv
+  moniter/tv: tv
+  bottle: bottle
+  cup: cup
+  cell phone: cell_phone
+  laptop: laptop
+  backpack: bag
+  handbag/satchel: bag
+  luggage: bag
+# Not mapped until audited: Rickshaw (may be cycle-rickshaw, not tuk_tuk), Tricycle, Scooter
+# (kick scooter vs motor scooter), Machinery Vehicle.

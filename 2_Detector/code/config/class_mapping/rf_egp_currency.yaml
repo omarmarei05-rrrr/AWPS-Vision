@@ -1,0 +1,11 @@
+# custom-yolov8-ihpb2/new-egyptian-currency v1 (only clean version; "Stretch to 640" undone by
+# fetch_roboflow.unstretch). Composite images: notes pasted on photos (D56). 14 note classes, no coins:
+# 0-11 = {5,10,20,50,100,200} EGP x {front,back} (from upload names), 12/13 = generated polymer notes.
+# Exhaustive for banknote only; the 34 v1 classes are B2-filled with Baseline A (tools/teacher_fill.py);
+# text is NOT exhaustive (backgrounds contain unlabelled text) -> masked in eval.
+source: rf_egp_currency
+match: exact
+exhaustive_policy: fixed
+exhaustive: [banknote]
+map: {"0": banknote, "1": banknote, "2": banknote, "3": banknote, "4": banknote, "5": banknote, "6": banknote,
+      "7": banknote, "8": banknote, "9": banknote, "10": banknote, "11": banknote, "12": banknote, "13": banknote}

@@ -1,0 +1,11 @@
+# CDSet (Zenodo 8289874) YOLO part: 0 crosswalk, 1 guide_arrows (road arrows - not an AWPS class).
+# Dashcam frames: every crosswalk in view is labelled (sample audit 2026-09-29), so crosswalk is
+# exhaustive; everything else in these road scenes is unlabelled -> pseudo-labels fill it.
+source: cdset
+match: exact
+exhaustive_policy: fixed
+exhaustive_classes: [crosswalk]
+never_exhaustive: []
+
+map:
+  crosswalk: crosswalk

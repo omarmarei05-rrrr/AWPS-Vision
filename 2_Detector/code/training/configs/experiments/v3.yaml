@@ -1,0 +1,33 @@
+# v3 (approve B 2026-10-15, D76; training NOT approved - needs Omar's "approve training"): fine-tune
+# detector v2 from v2_cont best.pt on the v3 data (v2 overlay + v3 delta: v1 train images listed x2,
+# F2 truck relabel, dog / sofa / bed / cat / toilet to ~5k real boxes, OI door, lamp / plate fill conf up).
+# Low LR as v2_cont (MuSGD lr0 0.002, linear decay to lr0*lrf, short warmup without a bias-LR spike),
+# same augmentation, imgsz 640, 20 epochs. Init sha256 5f705e4fc818ef16... (checked in cell C8).
+run_id: v3
+model: ${DRIVE_ROOT:-/content/drive/MyDrive/AWPS_OD}/runs/v2_cont/weights/best.pt
+data: ${PROCESSED_DIR:-datasets/processed}/data_v3.yaml
+seed: 0
+train:
+  epochs: 20
+  imgsz: 640
+  batch: 64
+  optimizer: MuSGD
+  lr0: 0.002
+  lrf: 0.05
+  momentum: 0.9
+  warmup_epochs: 0.5
+  warmup_bias_lr: 0.002
+  workers: 8
+  amp: true
+  patience: 20
+  close_mosaic: 5
+  mosaic: 1.0
+  mixup: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.5                     # as v1 / v2_preview / v2_check / v2_cont
+  flipud: 0.0

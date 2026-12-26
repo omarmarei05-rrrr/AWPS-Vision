@@ -1,0 +1,10 @@
+# Google Colab. CPU runtime: dataset build. L4 runtime: teacher inference + training (approved runs only).
+name: colab
+env:
+  DATA_CACHE: /content/awps_cache
+  PROCESSED_DIR: /content/awps_processed
+  DRIVE_ROOT: /content/drive/MyDrive/AWPS_OD
+camera: {backend: images}
+audio: {backend: laptop}
+detector: {imgsz: 640, conf: 0.25, device: 0}
+dataloader_workers: 8

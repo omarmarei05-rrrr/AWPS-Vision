@@ -1,0 +1,25 @@
+# Baseline A - transfer learning, full train set. imgsz = A2 winner (D49).
+run_id: B_baselineA
+model: yolo26n.pt
+data: ${PROCESSED_DIR:-datasets/processed}/data.yaml
+seed: 0
+train:
+  epochs: 100
+  imgsz: 640                      # A2 winner (D48 rule, D49)
+  batch: 64
+  optimizer: auto
+  workers: 8
+  amp: true
+  patience: 30
+  close_mosaic: 10
+  # augmentation = Ultralytics defaults, listed explicitly so changes are visible in diffs
+  mosaic: 1.0
+  mixup: 0.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.5                     # left/right are derived at inference, so h-flip is safe
+  flipud: 0.0                     # never: the camera is always upright

@@ -1,0 +1,14 @@
+# kartezyencorp/aid-for-the-blind v6 (169 clean images, pedestrian eye level at crossings).
+# T2 domain-shift TEST ONLY (t2_group: crossing). Class names from the export's data.yaml.
+source: rf_t2_aid_for_the_blind
+match: exact
+exhaustive_policy: fixed
+exhaustive_classes: [car, person, crosswalk, traffic_light]
+never_exhaustive: []
+
+map:
+  Car: car
+  Person: person
+  Pedestrian Crossing: crosswalk
+  Green PTL: traffic_light     # pedestrian traffic light, green
+  Red PTL: traffic_light       # pedestrian traffic light, red

@@ -1,0 +1,24 @@
+# All project paths. Relative paths are resolved against the project root (the folder that
+# contains this `config/` directory). `${VAR}` is taken from the environment / .env.
+# `${VAR:-default}` falls back to `default` (itself relative to the project root) when VAR is
+# unset or empty. Nothing in the code hard-codes an absolute path.
+
+data_cache: ${DATA_CACHE}                  # raw downloads + intermediate work (outside OneDrive)
+raw_dir: ${DATA_CACHE}/raw                 # fetch_<source>.py output, one sub-folder per source
+work_dir: ${DATA_CACHE}/work               # convert/harmonize output, one sub-folder per source
+teacher_dir: ${DATA_CACHE}/teacher         # teacher weights + pseudo-label outputs
+processed_dir: ${PROCESSED_DIR:-datasets/processed}   # final YOLO dataset (images/ labels/ data.yaml)
+
+registry: datasets/registry.yaml
+# The three overrides below exist ONLY so laptop sample runs (tests of the pipeline on a few
+# hundred images) never overwrite the real manifests, test lock or reports.
+manifests_dir: ${MANIFESTS_DIR:-datasets/manifests}
+lock_file: ${LOCK_FILE:-datasets/LOCK_test.json}
+classes: ${AWPS_CLASSES:-config/classes.yaml}   # v2p eval: AWPS_CLASSES=config/classes_v2p.yaml (D57)
+class_mapping_dir: config/class_mapping
+pipeline_config: config/pipeline.yaml
+
+reports_dir: ${REPORTS_DIR:-reports}
+logs_dir: logs
+models_dir: models
+experiments_dir: experiments

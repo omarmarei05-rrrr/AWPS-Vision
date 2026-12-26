@@ -1,0 +1,30 @@
+# VIDVIP (39-class TMU labels, names_c39.txt) -> AWPS class. T2 domain-shift TEST ONLY.
+# VIDVIP annotates all of its 39 classes, so the mapped classes are exhaustive. Evaluation on T2
+# is class-masked to exactly these AWPS classes.
+# Pending: access to the dataset (application form) and Omar's confirmation of research use.
+source: vidvip
+match: exact
+exhaustive_policy: fixed
+exhaustive_classes: [person, bicycle, car, motorcycle, bus, truck, traffic_light, crosswalk,
+                     stairs, door, pole, barrier]
+never_exhaustive: []
+
+map:
+  person: person
+  bicycle: bicycle
+  car: car
+  motorbike: motorcycle
+  bus: bus
+  truck: truck
+  traffic_light: traffic_light
+  signal_red: traffic_light      # pedestrian signal (red)
+  signal_blue: traffic_light     # pedestrian signal (green)
+  crosswalk: crosswalk
+  stairs: stairs
+  steps: stairs
+  door: door
+  bollard: pole
+  pole: pole
+  safety-cone: barrier
+# Dropped: bicycler (rider, overlaps person+bicycle), elevator + escalator (excluded classes), signboard and
+# bus_stop_sign (not traffic signs), braille_block, white_line, guardrail, fence, wall, etc.

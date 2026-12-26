@@ -1,0 +1,7 @@
+# EvArEST Det_train (377 photos, Egyptian scenes; OCR_Module detection_evarest.tar). Word polygons ->
+# blocks (pipeline/text_blocks.py) -> text. Exhaustive for text; 34 v1 classes B2-filled with
+# Baseline A; banknote not exhaustive. Det_test is OCR never-train (test_realworld).
+source: evarest_det
+exhaustive_policy: fixed
+exhaustive: [text]
+map: {word: text}

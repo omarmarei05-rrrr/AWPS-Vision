@@ -1,0 +1,9 @@
+# COCO-Text v2 (CC BY 4.0) overlay on COCO-2014 images = COCO 2017 ids. Only on images of OUR TRAIN split
+# (D56); words (legible + illegible) -> blocks (pipeline/text_blocks.py), blocks with >= 1 legible word
+# kept -> text. text is exhaustive on every train image listed in COCO-Text (also with 0 words);
+# everywhere else (val/test, other sources) text is not exhaustive (eval masking).
+source: cocotext_v2
+overlay_on: coco2017
+splits: [train]
+exhaustive: [text]
+map: {"machine printed": text, handwritten: text}

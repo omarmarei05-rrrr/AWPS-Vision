@@ -1,0 +1,10 @@
+# Google Colab. Keeps the runtime's preinstalled CUDA torch (log its version in every run).
+# After installing, RESTART THE RUNTIME before importing ultralytics (Colab keeps the old
+# version loaded otherwise). Pin export deps here so Ultralytics never auto-installs them mid-run.
+ultralytics==8.4.165
+ultralytics-thop==2.2.1
+polars==1.44.2
+ImageHash==4.3.2
+PyWavelets==1.9.0
+truststore==0.10.4
+ijson==3.5.1

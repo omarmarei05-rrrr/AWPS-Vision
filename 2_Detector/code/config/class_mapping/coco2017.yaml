@@ -1,0 +1,45 @@
+# COCO 2017 category name -> AWPS class. Anything not listed is dropped (and counted).
+source: coco2017
+match: exact            # exact | casefold
+
+# Which AWPS classes this source labels completely in every image.
+#   fixed: exactly the list below, for every image
+#   present: AWPS classes that have >=1 box in the image, minus never_exhaustive
+#   none: nothing is exhaustive (everything else gets pseudo-labels)
+exhaustive_policy: fixed
+exhaustive_classes: [person, car, bus, truck, motorcycle, bicycle, dog, cat, traffic_light,
+                     fire_hydrant, bench, chair, sofa, bed, toilet, sink, refrigerator,
+                     microwave, tv, bottle, cup, cell_phone, laptop, bag]
+# Not exhaustive although mapped: COCO labels only "stop sign" (not other traffic signs) and
+# only "dining table" (desks/coffee tables are frequently unlabeled).
+never_exhaustive: [traffic_sign, table]
+
+map:
+  person: person
+  bicycle: bicycle
+  car: car
+  motorcycle: motorcycle
+  bus: bus
+  truck: truck
+  dog: dog
+  cat: cat
+  traffic light: traffic_light
+  fire hydrant: fire_hydrant
+  stop sign: traffic_sign
+  bench: bench
+  chair: chair
+  couch: sofa
+  bed: bed
+  dining table: table
+  toilet: toilet
+  sink: sink
+  refrigerator: refrigerator
+  microwave: microwave
+  tv: tv
+  bottle: bottle
+  cup: cup
+  cell phone: cell_phone
+  laptop: laptop
+  backpack: bag
+  handbag: bag
+  suitcase: bag
